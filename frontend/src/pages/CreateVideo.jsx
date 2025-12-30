@@ -97,17 +97,8 @@ export default function CreateVideo() {
     setRooms(prev => [...prev, newRoom]);
   };
 
-  const addRoom = () => {
-    const salon = roomTypes.find(r => r.id === 'salon') || roomTypes[0];
-    addRoomWithType(salon);
-  };
-
   const removeRoom = (roomId) => {
-    if (rooms.length > 1) {
-      setRooms(rooms.filter(r => r.id !== roomId));
-    } else {
-      toast.error("En az bir oda gerekli");
-    }
+    setRooms(rooms.filter(r => r.id !== roomId));
   };
 
   const updateRoom = (roomId, field, value) => {
