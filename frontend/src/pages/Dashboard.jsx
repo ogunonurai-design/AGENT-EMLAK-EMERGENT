@@ -114,16 +114,16 @@ export default function Dashboard() {
         {statsConfig.map((stat) => (
           <motion.div key={stat.key} variants={item}>
             <Card className="border-slate-100 hover:shadow-xl hover:shadow-violet-500/5 transition-all duration-300 hover:-translate-y-1" data-testid={`stat-${stat.key}`}>
-              <CardContent className="p-6">
+              <CardContent className="p-4 md:p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm text-slate-500 font-medium">{stat.label}</p>
-                    <p className="text-3xl font-bold text-slate-900 mt-1 font-manrope">
+                    <p className="text-xs md:text-sm text-slate-500 font-medium">{stat.label}</p>
+                    <p className="text-xl md:text-3xl font-bold text-slate-900 mt-1 font-manrope">
                       {loading ? "..." : stats[stat.key]?.toLocaleString("tr-TR")}
                     </p>
                   </div>
-                  <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${stat.gradient} flex items-center justify-center shadow-lg`}>
-                    <stat.icon className="w-6 h-6 text-white" />
+                  <div className={`w-10 h-10 md:w-12 md:h-12 rounded-xl bg-gradient-to-br ${stat.gradient} flex items-center justify-center shadow-lg`}>
+                    <stat.icon className="w-5 h-5 md:w-6 md:h-6 text-white" />
                   </div>
                 </div>
               </CardContent>
