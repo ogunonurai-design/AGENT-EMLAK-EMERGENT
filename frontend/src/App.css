@@ -1,132 +1,194 @@
-/* Agent Emlak - Main App Styles */
+/* Agent Emlak - Enhanced App Styles */
 
 /* Sidebar styles */
 .sidebar {
-    @apply fixed left-0 top-0 h-full w-64 bg-white border-r border-slate-200 z-40;
+    @apply fixed left-0 top-0 h-full w-64 bg-white border-r border-slate-200/80 z-40;
 }
 
 .sidebar-nav-item {
-    @apply flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-lg transition-all duration-200;
+    @apply flex items-center gap-3 px-4 py-3 text-slate-600 hover:text-violet-600 rounded-xl transition-all duration-200 mx-2;
+}
+
+.sidebar-nav-item:hover {
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.05) 0%, rgba(59, 130, 246, 0.05) 100%);
 }
 
 .sidebar-nav-item.active {
-    @apply bg-slate-900 text-white hover:bg-slate-800;
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.1) 0%, rgba(59, 130, 246, 0.1) 100%);
+    @apply text-violet-600 font-medium;
 }
 
 /* Main content area */
 .main-content {
-    @apply ml-64 min-h-screen bg-slate-50;
+    @apply ml-64 min-h-screen;
 }
 
-/* Card styles */
-.card-hover {
-    @apply transition-all duration-300 hover:shadow-lg hover:border-amber-500/30;
+/* Bento grid cards */
+.bento-card {
+    @apply bg-white rounded-2xl border border-slate-100 p-6 transition-all duration-300;
+}
+
+.bento-card:hover {
+    @apply shadow-xl border-violet-100;
+    transform: translateY(-2px);
 }
 
 /* Wizard step indicator */
 .wizard-step {
-    @apply flex items-center justify-center w-10 h-10 rounded-full border-2 transition-all duration-300;
+    @apply flex items-center justify-center w-10 h-10 rounded-full font-bold text-sm transition-all duration-300 z-10;
 }
 
 .wizard-step.active {
-    @apply border-amber-500 bg-amber-500 text-white;
+    @apply bg-violet-600 text-white shadow-lg;
+    box-shadow: 0 8px 24px -4px rgba(124, 58, 237, 0.4);
 }
 
 .wizard-step.completed {
-    @apply border-emerald-500 bg-emerald-500 text-white;
+    @apply bg-emerald-500 text-white;
 }
 
 .wizard-step.pending {
-    @apply border-slate-300 bg-white text-slate-400;
+    @apply bg-slate-100 text-slate-400 border-2 border-slate-200;
 }
 
-/* Room card */
-.room-card {
-    @apply relative overflow-hidden rounded-xl border border-slate-200 bg-white p-4 cursor-pointer transition-all duration-200;
+/* Room type card */
+.room-type-card {
+    @apply flex flex-col items-center gap-3 p-6 rounded-2xl border border-slate-100 bg-white cursor-pointer transition-all duration-300;
 }
 
-.room-card:hover {
-    @apply border-amber-500/50 shadow-md;
+.room-type-card:hover {
+    @apply border-violet-200 shadow-lg;
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -12px rgba(124, 58, 237, 0.15);
 }
 
-.room-card.selected {
-    @apply border-amber-500 ring-2 ring-amber-500/20;
+.room-type-card.selected {
+    @apply border-violet-500 bg-violet-50;
+    box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.1);
 }
 
 /* Character card */
 .character-card {
-    @apply relative overflow-hidden rounded-xl border border-slate-200 bg-white cursor-pointer transition-all duration-200;
+    @apply relative overflow-hidden rounded-2xl cursor-pointer transition-all duration-300;
 }
 
 .character-card:hover {
-    @apply border-amber-500/50 shadow-lg transform scale-[1.02];
+    transform: scale(1.02);
+    box-shadow: 0 25px 50px -12px rgba(124, 58, 237, 0.25);
 }
 
 .character-card.selected {
-    @apply border-amber-500 ring-2 ring-amber-500/20;
-}
-
-/* Upload area */
-.upload-area {
-    @apply border-2 border-dashed border-slate-300 rounded-xl p-8 text-center cursor-pointer transition-all duration-200;
-}
-
-.upload-area:hover {
-    @apply border-amber-500 bg-amber-50/50;
-}
-
-.upload-area.has-image {
-    @apply border-solid border-slate-200 p-0;
+    box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.3), 0 25px 50px -12px rgba(124, 58, 237, 0.25);
 }
 
 /* Video card */
 .video-card {
-    @apply bg-white rounded-xl border border-slate-100 overflow-hidden transition-all duration-300;
+    @apply bg-white rounded-2xl border border-slate-100 overflow-hidden transition-all duration-300;
 }
 
 .video-card:hover {
-    @apply shadow-lg border-slate-200;
+    @apply shadow-2xl;
+    transform: translateY(-4px);
 }
 
-/* Stats card */
+/* Stats card with gradient border on hover */
 .stats-card {
-    @apply bg-white rounded-xl border border-slate-100 p-6 transition-all duration-300;
+    @apply bg-white rounded-2xl border border-slate-100 p-6 transition-all duration-300 relative;
 }
 
 .stats-card:hover {
-    @apply shadow-md;
+    @apply border-transparent;
+    background: linear-gradient(white, white) padding-box,
+                linear-gradient(135deg, rgba(124, 58, 237, 0.3), rgba(59, 130, 246, 0.3)) border-box;
+    border: 1px solid transparent;
 }
 
-/* Button animations */
-.btn-primary {
-    @apply bg-slate-900 text-white hover:bg-slate-800 shadow-lg shadow-slate-900/20 transition-all active:scale-95;
+/* Feature card for wizard intro */
+.feature-card {
+    @apply bg-white/70 backdrop-blur-sm rounded-2xl p-8 border border-white/40 shadow-lg transition-all duration-300;
 }
 
-.btn-accent {
-    @apply bg-amber-500 text-white hover:bg-amber-600 shadow-lg shadow-amber-500/20 font-bold tracking-wide transition-all active:scale-95;
+.feature-card:hover {
+    @apply bg-white/90 shadow-xl;
+    transform: translateY(-4px);
 }
 
-/* Processing animation */
-@keyframes processing {
-    0% { background-position: 200% center; }
-    100% { background-position: -200% center; }
+/* Action button - gradient style */
+.action-btn {
+    @apply relative overflow-hidden px-8 py-4 rounded-full font-semibold text-white transition-all duration-300;
+    background: linear-gradient(135deg, #7C3AED 0%, #3B82F6 100%);
+    box-shadow: 0 10px 30px -5px rgba(124, 58, 237, 0.4);
 }
 
-.processing-gradient {
-    background: linear-gradient(90deg, #f59e0b 0%, #fbbf24 25%, #f59e0b 50%, #fbbf24 75%, #f59e0b 100%);
+.action-btn:hover {
+    box-shadow: 0 15px 40px -5px rgba(124, 58, 237, 0.5);
+    transform: translateY(-2px);
+}
+
+.action-btn:active {
+    transform: translateY(0);
+}
+
+/* Secondary button */
+.secondary-btn {
+    @apply px-6 py-3 rounded-full font-medium text-slate-700 bg-white border border-slate-200 transition-all duration-200;
+}
+
+.secondary-btn:hover {
+    @apply bg-slate-50 border-slate-300;
+}
+
+/* Upload area enhanced */
+.upload-area {
+    @apply border-2 border-dashed border-slate-200 rounded-2xl p-8 text-center cursor-pointer transition-all duration-300;
+    background: linear-gradient(135deg, rgba(248, 250, 252, 0.5) 0%, rgba(241, 245, 249, 0.5) 100%);
+}
+
+.upload-area:hover {
+    @apply border-violet-400;
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.03) 0%, rgba(59, 130, 246, 0.03) 100%);
+}
+
+/* Icon container with gradient */
+.icon-gradient {
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.1) 0%, rgba(59, 130, 246, 0.1) 100%);
+}
+
+/* Quick tag */
+.quick-tag {
+    @apply px-3 py-1 rounded-full text-sm font-medium bg-slate-100 text-slate-600 cursor-pointer transition-all duration-200;
+}
+
+.quick-tag:hover {
+    @apply bg-violet-100 text-violet-700;
+}
+
+/* Processing state */
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+.processing-shimmer {
+    background: linear-gradient(
+        90deg,
+        rgba(124, 58, 237, 0.1) 25%,
+        rgba(124, 58, 237, 0.2) 50%,
+        rgba(124, 58, 237, 0.1) 75%
+    );
     background-size: 200% 100%;
-    animation: processing 2s linear infinite;
+    animation: shimmer 1.5s infinite;
 }
 
-/* Status badges */
-.status-processing {
-    @apply bg-amber-100 text-amber-700;
+/* Badge styles */
+.badge-processing {
+    @apply bg-violet-100 text-violet-700;
 }
 
-.status-completed {
+.badge-completed {
     @apply bg-emerald-100 text-emerald-700;
 }
 
-.status-failed {
+.badge-failed {
     @apply bg-red-100 text-red-700;
 }
