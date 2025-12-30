@@ -536,16 +536,44 @@ export default function CreateVideo() {
                               </div>
                               
                               {/* Video Area - Example Video */}
-                              <div className="relative bg-slate-900" style={{ height: '320px' }} data-testid="example-video-container">
+                              <div 
+                                className="relative bg-slate-900 cursor-pointer" 
+                                style={{ height: '320px' }} 
+                                data-testid="example-video-container"
+                                onClick={() => {
+                                  setVideoMuted(!videoMuted);
+                                  if (exampleVideoRef.current) {
+                                    exampleVideoRef.current.muted = !videoMuted;
+                                  }
+                                }}
+                              >
                                 <video
+                                  ref={exampleVideoRef}
                                   className="w-full h-full object-cover"
                                   autoPlay
                                   loop
-                                  muted
+                                  muted={videoMuted}
                                   playsInline
                                 >
                                   <source src="https://customer-assets.emergentagent.com/job_a6205360-e67f-4706-871d-fdf8728fd96f/artifacts/nh10f7f5_video%201.mp4" type="video/mp4" />
                                 </video>
+                                {/* Sound Toggle Indicator */}
+                                <div className="absolute bottom-3 right-3 w-8 h-8 rounded-full bg-black/50 flex items-center justify-center backdrop-blur-sm transition-all hover:bg-black/70">
+                                  {videoMuted ? (
+                                    <VolumeX className="w-4 h-4 text-white" />
+                                  ) : (
+                                    <Volume2 className="w-4 h-4 text-white" />
+                                  )}
+                                </div>
+                                {/* Tap for sound hint */}
+                                {videoMuted && (
+                                  <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                                    <div className="bg-black/40 backdrop-blur-sm rounded-full px-4 py-2 flex items-center gap-2 animate-pulse">
+                                      <VolumeX className="w-4 h-4 text-white" />
+                                      <span className="text-white text-xs font-medium">Ses için dokun</span>
+                                    </div>
+                                  </div>
+                                )}
                               </div>
                               
                               {/* Instagram-like Actions */}
