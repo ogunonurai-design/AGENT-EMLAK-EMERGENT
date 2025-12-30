@@ -296,7 +296,15 @@ export default function CreateVideo() {
 
                     {/* Rooms */}
                     <div className="space-y-6">
-                      {rooms.map((room, index) => (
+                      {rooms.length === 0 ? (
+                        <div className="p-12 bg-slate-50/50 rounded-2xl border-2 border-dashed border-slate-200 text-center">
+                          <div className="w-16 h-16 rounded-2xl bg-slate-100 flex items-center justify-center mx-auto mb-4">
+                            <LayoutGrid className="w-8 h-8 text-slate-400" />
+                          </div>
+                          <p className="text-slate-500 font-medium">Başlamak için yukarıdan "Oda Ekle" butonuna tıklayın.</p>
+                        </div>
+                      ) : (
+                        rooms.map((room, index) => (
                         <motion.div
                           key={room.id}
                           initial={{ opacity: 0, y: 20 }}
