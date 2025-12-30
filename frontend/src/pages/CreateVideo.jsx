@@ -214,13 +214,13 @@ export default function CreateVideo() {
             style={{ width: `${((currentStep - 1) / 2) * 70}%` }}
           />
           
-          <div className="flex items-center justify-between w-full max-w-2xl">
+          <div className="flex items-center justify-between w-full max-w-md md:max-w-2xl">
             {STEPS.map((step, index) => (
               <div key={step.id} className="flex flex-col items-center relative">
                 <motion.div
                   initial={{ scale: 0.8 }}
                   animate={{ scale: 1 }}
-                  className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm transition-all duration-300 z-10 ${
+                  className={`w-9 h-9 md:w-10 md:h-10 rounded-full flex items-center justify-center font-bold text-sm transition-all duration-300 z-10 ${
                     currentStep > step.id
                       ? "bg-emerald-500 text-white"
                       : currentStep === step.id
@@ -229,9 +229,9 @@ export default function CreateVideo() {
                   }`}
                   data-testid={`step-${step.id}`}
                 >
-                  {currentStep > step.id ? <Check className="w-5 h-5" /> : step.id}
+                  {currentStep > step.id ? <Check className="w-4 h-4 md:w-5 md:h-5" /> : step.id}
                 </motion.div>
-                <span className={`text-sm mt-2 font-medium ${
+                <span className={`text-xs md:text-sm mt-2 font-medium text-center ${
                   currentStep >= step.id ? "text-slate-900" : "text-slate-400"
                 }`}>
                   {step.title}
