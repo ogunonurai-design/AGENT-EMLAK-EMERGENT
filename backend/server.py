@@ -1,4 +1,5 @@
-from fastapi import FastAPI, APIRouter
+from fastapi import FastAPI, APIRouter, HTTPException, UploadFile, File, Form
+from fastapi.responses import JSONResponse
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -6,10 +7,10 @@ import os
 import logging
 from pathlib import Path
 from pydantic import BaseModel, Field, ConfigDict
-from typing import List
+from typing import List, Optional
 import uuid
 from datetime import datetime, timezone
-
+import base64
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
@@ -25,46 +26,176 @@ app = FastAPI()
 # Create a router with the /api prefix
 api_router = APIRouter(prefix="/api")
 
-
 # Define Models
-class StatusCheck(BaseModel):
-    model_config = ConfigDict(extra="ignore")  # Ignore MongoDB's _id field
+class RoomData(BaseModel):
+    room_type: str
+    image_url: Optional[str] = None
+    image_base64: Optional[str] = None
+    prompt: str
+    font: str = "Inter"
+    text_color: str = "#ffffff"
+
+class VideoCreate(BaseModel):
+    title: str
+    rooms: List[RoomData]
+    character_id: str
+
+class Video(BaseModel):
+    model_config = ConfigDict(extra="ignore")
     
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    client_name: str
-    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    title: str
+    rooms: List[RoomData]
+    character_id: str
+    character_name: Optional[str] = None
+    status: str = "processing"
+    thumbnail_url: Optional[str] = None
+    video_url: Optional[str] = None
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
-class StatusCheckCreate(BaseModel):
-    client_name: str
+class Character(BaseModel):
+    id: str
+    name: str
+    role: str
+    image_url: str
 
-# Add your routes to the router instead of directly to app
+class RoomType(BaseModel):
+    id: str
+    name: str
+    icon: str
+
+class StatsResponse(BaseModel):
+    total_videos: int
+    active_listings: int
+    total_views: int
+    credits: int
+
+# Predefined characters
+CHARACTERS = [
+    Character(
+        id="ahmet",
+        name="Ahmet Bey",
+        role="Kıdemli Danışman",
+        image_url="https://images.unsplash.com/photo-1604783125462-37d81c7385e6?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NjZ8MHwxfHNlYXJjaHwyfHxwcm9mZXNzaW9uYWwlMjByZWFsJTIwZXN0YXRlJTIwYWdlbnQlMjBwb3J0cmFpdCUyMHN0dWRpbyUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzY3MTMwMTc5fDA&ixlib=rb-4.1.0&q=85"
+    ),
+    Character(
+        id="zeynep",
+        name="Zeynep Hanım",
+        role="Satış Uzmanı",
+        image_url="https://images.unsplash.com/photo-1637180810749-10ec192315d4?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NjZ8MHwxfHNlYXJjaHw0fHxwcm9mZXNzaW9uYWwlMjByZWFsJTIwZXN0YXRlJTIwYWdlbnQlMjBwb3J0cmFpdCUyMHN0dWRpbyUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzY3MTMwMTc5fDA&ixlib=rb-4.1.0&q=85"
+    ),
+    Character(
+        id="can",
+        name="Can Bey",
+        role="Mimar & Danışman",
+        image_url="https://images.unsplash.com/photo-1675277714353-376f525d935a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NjZ8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjByZWFsJTIwZXN0YXRlJTIwYWdlbnQlMjBwb3J0cmFpdCUyMHN0dWRpbyUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzY3MTMwMTc5fDA&ixlib=rb-4.1.0&q=85"
+    )
+]
+
+# Predefined room types
+ROOM_TYPES = [
+    RoomType(id="salon", name="Salon", icon="Sofa"),
+    RoomType(id="mutfak", name="Mutfak", icon="CookingPot"),
+    RoomType(id="yatak_odasi", name="Yatak Odası", icon="Bed"),
+    RoomType(id="banyo", name="Banyo", icon="Bath"),
+    RoomType(id="balkon", name="Balkon", icon="Sun"),
+    RoomType(id="cocuk_odasi", name="Çocuk Odası", icon="Baby"),
+    RoomType(id="calisma_odasi", name="Çalışma Odası", icon="Monitor"),
+    RoomType(id="garaj", name="Garaj", icon="Car"),
+]
+
+# Routes
 @api_router.get("/")
 async def root():
-    return {"message": "Hello World"}
+    return {"message": "Agent Emlak API"}
 
-@api_router.post("/status", response_model=StatusCheck)
-async def create_status_check(input: StatusCheckCreate):
-    status_dict = input.model_dump()
-    status_obj = StatusCheck(**status_dict)
-    
-    # Convert to dict and serialize datetime to ISO string for MongoDB
-    doc = status_obj.model_dump()
-    doc['timestamp'] = doc['timestamp'].isoformat()
-    
-    _ = await db.status_checks.insert_one(doc)
-    return status_obj
+@api_router.get("/characters", response_model=List[Character])
+async def get_characters():
+    return CHARACTERS
 
-@api_router.get("/status", response_model=List[StatusCheck])
-async def get_status_checks():
-    # Exclude MongoDB's _id field from the query results
-    status_checks = await db.status_checks.find({}, {"_id": 0}).to_list(1000)
+@api_router.get("/room-types", response_model=List[RoomType])
+async def get_room_types():
+    return ROOM_TYPES
+
+@api_router.get("/stats", response_model=StatsResponse)
+async def get_stats():
+    total_videos = await db.videos.count_documents({})
+    return StatsResponse(
+        total_videos=total_videos,
+        active_listings=12,
+        total_views=1250,
+        credits=100
+    )
+
+@api_router.post("/videos", response_model=Video)
+async def create_video(video_data: VideoCreate):
+    # Find character name
+    character = next((c for c in CHARACTERS if c.id == video_data.character_id), None)
+    character_name = character.name if character else "Bilinmiyor"
     
-    # Convert ISO string timestamps back to datetime objects
-    for check in status_checks:
-        if isinstance(check['timestamp'], str):
-            check['timestamp'] = datetime.fromisoformat(check['timestamp'])
+    # Get thumbnail from first room
+    thumbnail_url = None
+    if video_data.rooms and len(video_data.rooms) > 0:
+        first_room = video_data.rooms[0]
+        thumbnail_url = first_room.image_url or first_room.image_base64
     
-    return status_checks
+    video = Video(
+        title=video_data.title,
+        rooms=video_data.rooms,
+        character_id=video_data.character_id,
+        character_name=character_name,
+        status="processing",
+        thumbnail_url=thumbnail_url
+    )
+    
+    doc = video.model_dump()
+    doc['created_at'] = doc['created_at'].isoformat()
+    
+    await db.videos.insert_one(doc)
+    return video
+
+@api_router.get("/videos", response_model=List[Video])
+async def get_videos():
+    videos = await db.videos.find({}, {"_id": 0}).sort("created_at", -1).to_list(100)
+    
+    for video in videos:
+        if isinstance(video.get('created_at'), str):
+            video['created_at'] = datetime.fromisoformat(video['created_at'])
+    
+    return videos
+
+@api_router.get("/videos/{video_id}", response_model=Video)
+async def get_video(video_id: str):
+    video = await db.videos.find_one({"id": video_id}, {"_id": 0})
+    
+    if not video:
+        raise HTTPException(status_code=404, detail="Video bulunamadı")
+    
+    if isinstance(video.get('created_at'), str):
+        video['created_at'] = datetime.fromisoformat(video['created_at'])
+    
+    return video
+
+@api_router.delete("/videos/{video_id}")
+async def delete_video(video_id: str):
+    result = await db.videos.delete_one({"id": video_id})
+    
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Video bulunamadı")
+    
+    return {"message": "Video silindi"}
+
+@api_router.patch("/videos/{video_id}/status")
+async def update_video_status(video_id: str, status: str):
+    result = await db.videos.update_one(
+        {"id": video_id},
+        {"$set": {"status": status}}
+    )
+    
+    if result.matched_count == 0:
+        raise HTTPException(status_code=404, detail="Video bulunamadı")
+    
+    return {"message": "Video durumu güncellendi"}
 
 # Include the router in the main app
 app.include_router(api_router)
