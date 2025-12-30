@@ -137,10 +137,10 @@ export default function Dashboard() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2 }}
-        className="mb-12"
+        className="mb-8 md:mb-12"
       >
-        <h2 className="text-2xl font-bold text-slate-900 font-manrope mb-6">Nasıl Çalışır?</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <h2 className="text-xl md:text-2xl font-bold text-slate-900 font-manrope mb-4 md:mb-6">Nasıl Çalışır?</h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
           {[
             { step: 1, title: "Oda & İçerik", desc: "Oda türünü seçin, fotoğrafını yükleyin ve asistanın ne anlatacağını kısaca yazın.", icon: "🏠", color: "violet" },
             { step: 2, title: "Karakter Seçimi", desc: "Sunumu yapacak yapay zeka karakterini ve ses tonunu belirleyin.", icon: "👤", color: "blue" },
