@@ -500,43 +500,72 @@ export default function CreateVideo() {
                       <p className="text-slate-500 mt-2">Seçimlerinizi gözden geçirin ve video üretimini başlatın</p>
                     </div>
 
-                    {/* Example Video Preview */}
+                    {/* Example Video Preview - Mobile Mockup */}
                     <div className="mb-8">
                       <div className="flex items-center gap-2 mb-4">
                         <div className="w-2 h-2 rounded-full bg-violet-500" />
                         <h3 className="font-semibold text-slate-900">Videonuz bu şekilde gözükecektir</h3>
                       </div>
-                      <div className="relative rounded-2xl overflow-hidden bg-slate-900 aspect-video shadow-2xl">
-                        <video
-                          className="w-full h-full object-cover"
-                          controls
-                          poster="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1280&h=720&fit=crop"
-                        >
-                          <source src="https://cdn.coverr.co/videos/coverr-modern-living-room-interior-4k-1579/1080p.mp4" type="video/mp4" />
-                          Tarayıcınız video etiketini desteklemiyor.
-                        </video>
-                        {/* Video Overlay Info */}
-                        <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-6 pointer-events-none">
-                          <div className="flex items-end justify-between">
-                            <div>
-                              <p className="text-white/70 text-sm mb-1">Örnek Video</p>
-                              <p className="text-white font-semibold text-lg">{videoTitle}</p>
-                            </div>
-                            <div className="flex items-center gap-2">
-                              <img 
-                                src={characters.find(c => c.id === selectedCharacter)?.image_url} 
-                                alt="Karakter"
-                                className="w-10 h-10 rounded-full border-2 border-white/30 object-cover"
-                              />
-                              <span className="text-white/90 text-sm font-medium">
-                                {characters.find(c => c.id === selectedCharacter)?.name}
-                              </span>
+                      
+                      {/* Mobile Phone Mockup */}
+                      <div className="flex justify-center">
+                        <div className="relative">
+                          {/* Phone Frame */}
+                          <div className="relative w-[280px] h-[580px] bg-slate-900 rounded-[3rem] p-3 shadow-2xl">
+                            {/* Phone Notch */}
+                            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-7 bg-slate-900 rounded-b-2xl z-20" />
+                            
+                            {/* Phone Screen */}
+                            <div className="relative w-full h-full bg-white rounded-[2.2rem] overflow-hidden">
+                              {/* Instagram-like Header */}
+                              <div className="bg-white border-b border-slate-100 px-4 py-3 flex items-center justify-between">
+                                <div className="flex items-center gap-3">
+                                  <div className="w-8 h-8 rounded-full bg-gradient-to-br from-violet-600 to-blue-500 flex items-center justify-center">
+                                    <Sparkles className="w-4 h-4 text-white" />
+                                  </div>
+                                  <div>
+                                    <p className="text-xs font-semibold text-slate-900">agent_emlak</p>
+                                    <p className="text-[10px] text-slate-500">Sponsorlu</p>
+                                  </div>
+                                </div>
+                                <MoreVertical className="w-4 h-4 text-slate-400" />
+                              </div>
+                              
+                              {/* Video Area - Empty for user to add */}
+                              <div className="relative aspect-[9/16] bg-slate-100" data-testid="example-video-container">
+                                {/* Placeholder for video - user will add their own */}
+                                <div className="absolute inset-0 flex flex-col items-center justify-center text-slate-400">
+                                  <Play className="w-12 h-12 mb-2" />
+                                  <p className="text-xs">Örnek Video</p>
+                                </div>
+                              </div>
+                              
+                              {/* Instagram-like Actions */}
+                              <div className="bg-white px-4 py-3 border-t border-slate-100">
+                                <div className="flex items-center justify-between mb-2">
+                                  <div className="flex items-center gap-4">
+                                    <Heart className="w-5 h-5 text-slate-700" />
+                                    <MessageCircle className="w-5 h-5 text-slate-700" />
+                                    <Send className="w-5 h-5 text-slate-700" />
+                                  </div>
+                                  <Bookmark className="w-5 h-5 text-slate-700" />
+                                </div>
+                                <p className="text-xs font-semibold text-slate-900">1.234 beğenme</p>
+                                <p className="text-xs text-slate-600 mt-1">
+                                  <span className="font-semibold">agent_emlak</span> {videoTitle}
+                                </p>
+                              </div>
                             </div>
                           </div>
+                          
+                          {/* Decorative elements */}
+                          <div className="absolute -z-10 top-10 -left-10 w-20 h-20 bg-violet-200 rounded-full blur-2xl opacity-50" />
+                          <div className="absolute -z-10 bottom-10 -right-10 w-24 h-24 bg-blue-200 rounded-full blur-2xl opacity-50" />
                         </div>
                       </div>
-                      <p className="text-center text-slate-400 text-sm mt-3">
-                        * Bu örnek bir video önizlemesidir. Gerçek videonuz seçtiğiniz görseller ve metinlerle oluşturulacaktır.
+                      
+                      <p className="text-center text-slate-400 text-sm mt-4">
+                        * Videonuz sosyal medyada bu şekilde görünecektir
                       </p>
                     </div>
 
