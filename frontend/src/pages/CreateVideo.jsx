@@ -242,7 +242,7 @@ export default function CreateVideo() {
         </div>
 
         {/* Step Content */}
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-4xl mx-auto px-0 md:px-4">
           <AnimatePresence mode="wait">
             {/* Step 1: Room & Content */}
             {currentStep === 1 && (
