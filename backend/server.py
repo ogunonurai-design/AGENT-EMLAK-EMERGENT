@@ -143,7 +143,8 @@ async def create_character(character: CharacterCreate):
     new_character = {
         "id": str(uuid.uuid4()),
         "name": character.name,
-        "role": character.role,
+        "language": character.language,
+        "bio": character.bio,
         "image_url": character.image_url
     }
     await db.characters.insert_one(new_character)
