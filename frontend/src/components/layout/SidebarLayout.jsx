@@ -205,6 +205,18 @@ export default function SidebarLayout() {
             ))}
           </div>
         </nav>
+
+        {/* Logout Button - Desktop */}
+        <div className="absolute bottom-0 left-0 right-0 p-4 border-t border-slate-100">
+          <button
+            onClick={handleLogout}
+            className="flex items-center gap-3 px-4 py-3 w-full text-red-600 hover:bg-red-50 rounded-xl transition-all duration-200"
+            data-testid="logout-btn"
+          >
+            <LogOut className="w-5 h-5" />
+            <span className="font-medium">Çıkış Yap</span>
+          </button>
+        </div>
       </aside>
 
       {/* Main content */}
