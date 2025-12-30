@@ -111,12 +111,14 @@ ROOM_TYPES = [
 # Character CRUD Models
 class CharacterCreate(BaseModel):
     name: str
-    role: str
+    language: str
+    bio: str
     image_url: str
 
 class CharacterUpdate(BaseModel):
     name: Optional[str] = None
-    role: Optional[str] = None
+    language: Optional[str] = None
+    bio: Optional[str] = None
     image_url: Optional[str] = None
 
 # Routes
