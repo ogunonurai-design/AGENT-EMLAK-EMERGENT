@@ -114,7 +114,15 @@ const STEPS = [
 ];
 
 export default function HomePage() {
-  const [isPlaying, setIsPlaying] = useState(false);
+  const [videoMuted, setVideoMuted] = useState(true);
+  const videoRef = useRef(null);
+
+  const toggleSound = () => {
+    setVideoMuted(!videoMuted);
+    if (videoRef.current) {
+      videoRef.current.muted = !videoMuted;
+    }
+  };
 
   return (
     <div className="min-h-screen bg-white">
