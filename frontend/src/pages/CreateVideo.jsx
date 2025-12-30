@@ -719,19 +719,27 @@ function ImageUpload({ room, onUpload }) {
   return (
     <div
       onClick={handleClick}
-      className={`relative rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 aspect-video ${
+      className={`relative rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 aspect-video group ${
         room.image_preview
-          ? ""
+          ? "bg-slate-900"
           : "border-2 border-dashed border-slate-200 hover:border-violet-400 bg-slate-50/50 hover:bg-violet-50/30"
       }`}
       data-testid={`image-upload-zone-${room.id}`}
     >
       {room.image_preview ? (
-        <img
-          src={room.image_preview}
-          alt={room.room_name}
-          className="w-full h-full object-cover"
-        />
+        <>
+          <img
+            src={room.image_preview}
+            alt={room.room_name}
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+            <div className="bg-white/90 rounded-full px-4 py-2 flex items-center gap-2">
+              <Upload className="w-4 h-4 text-slate-700" />
+              <span className="text-sm font-medium text-slate-700">Değiştir</span>
+            </div>
+          </div>
+        </>
       ) : (
         <div className="absolute inset-0 flex flex-col items-center justify-center text-slate-400">
           <Upload className="w-8 h-8 mb-2" />
