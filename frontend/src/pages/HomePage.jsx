@@ -1,10 +1,10 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { 
   Play, Sparkles, ArrowRight, Check, Home, Video, 
   Users, Zap, Globe, Clock, ChevronRight, Star,
-  Building, TrendingUp, Shield
+  Building, TrendingUp, Shield, Volume2, VolumeX
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
