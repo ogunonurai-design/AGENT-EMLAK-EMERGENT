@@ -438,14 +438,14 @@ export default function CreateVideo() {
                 transition={{ duration: 0.3 }}
                 data-testid="step-2-content"
               >
-                <Card className="glass-card border-white/40 shadow-2xl rounded-3xl overflow-hidden">
-                  <CardContent className="p-8">
-                    <div className="text-center mb-10">
-                      <h2 className="text-2xl font-bold text-slate-900 font-manrope">Asistan Karakteri Seçin</h2>
-                      <p className="text-slate-500 mt-2">Videonuzu sunacak yapay zeka karakterini belirleyin</p>
+                <Card className="glass-card border-white/40 shadow-2xl rounded-2xl md:rounded-3xl overflow-hidden">
+                  <CardContent className="p-4 md:p-8">
+                    <div className="text-center mb-6 md:mb-10">
+                      <h2 className="text-xl md:text-2xl font-bold text-slate-900 font-manrope">Asistan Karakteri Seçin</h2>
+                      <p className="text-slate-500 mt-2 text-sm md:text-base">Videonuzu sunacak yapay zeka karakterini belirleyin</p>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-6">
                       {characters.map((character) => (
                         <motion.div
                           key={character.id}
