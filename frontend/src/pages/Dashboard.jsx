@@ -168,8 +168,8 @@ export default function Dashboard() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.3 }}
       >
-        <div className="flex items-center justify-between mb-6">
-          <h2 className="text-2xl font-bold text-slate-900 font-manrope">Son Videolar</h2>
+        <div className="flex items-center justify-between mb-4 md:mb-6">
+          <h2 className="text-xl md:text-2xl font-bold text-slate-900 font-manrope">Son Videolar</h2>
           <Link to="/my-videos" className="text-violet-600 hover:text-violet-700 flex items-center gap-1 text-sm font-medium">
             Tümünü Gör <ArrowRight className="w-4 h-4" />
           </Link>
