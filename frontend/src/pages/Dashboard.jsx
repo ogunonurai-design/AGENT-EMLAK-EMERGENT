@@ -192,7 +192,7 @@ export default function Dashboard() {
             </CardContent>
           </Card>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" data-testid="recent-videos-grid">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6" data-testid="recent-videos-grid">
             {recentVideos.map((video) => (
               <Card key={video.id} className="border-slate-100 overflow-hidden hover:shadow-xl transition-all duration-300 hover:-translate-y-1 group" data-testid={`video-card-${video.id}`}>
                 <div className="aspect-video bg-slate-100 relative">
