@@ -299,13 +299,13 @@ export default function CreateVideo() {
                     </div>
 
                     {/* Rooms */}
-                    <div className="space-y-6">
+                    <div className="space-y-4 md:space-y-6">
                       {rooms.length === 0 ? (
-                        <div className="p-12 bg-slate-50/50 rounded-2xl border-2 border-dashed border-slate-200 text-center">
-                          <div className="w-16 h-16 rounded-2xl bg-slate-100 flex items-center justify-center mx-auto mb-4">
-                            <LayoutGrid className="w-8 h-8 text-slate-400" />
+                        <div className="p-8 md:p-12 bg-slate-50/50 rounded-2xl border-2 border-dashed border-slate-200 text-center">
+                          <div className="w-14 h-14 md:w-16 md:h-16 rounded-2xl bg-slate-100 flex items-center justify-center mx-auto mb-4">
+                            <LayoutGrid className="w-7 h-7 md:w-8 md:h-8 text-slate-400" />
                           </div>
-                          <p className="text-slate-500 font-medium">Başlamak için yukarıdan "Oda Ekle" butonuna tıklayın.</p>
+                          <p className="text-slate-500 font-medium text-sm md:text-base">Başlamak için yukarıdan "Oda Ekle" butonuna tıklayın.</p>
                         </div>
                       ) : (
                         rooms.map((room, index) => (
@@ -313,16 +313,16 @@ export default function CreateVideo() {
                           key={room.id}
                           initial={{ opacity: 0, y: 20 }}
                           animate={{ opacity: 1, y: 0 }}
-                          className="p-6 bg-white rounded-2xl border border-slate-100 shadow-sm"
+                          className="p-4 md:p-6 bg-white rounded-2xl border border-slate-100 shadow-sm"
                           data-testid={`room-${room.id}`}
                         >
-                          <div className="flex items-center gap-4 mb-6">
+                          <div className="flex items-center gap-3 md:gap-4 mb-4 md:mb-6">
                             <div className="w-3 h-3 rounded-full bg-violet-500" />
                             <Select
                               value={room.room_type}
                               onValueChange={(value) => handleRoomTypeChange(room.id, value)}
                             >
-                              <SelectTrigger className="w-40 border-0 bg-transparent text-lg font-semibold p-0 h-auto" data-testid={`room-type-select-${room.id}`}>
+                              <SelectTrigger className="w-32 md:w-40 border-0 bg-transparent text-base md:text-lg font-semibold p-0 h-auto" data-testid={`room-type-select-${room.id}`}>
                                 <SelectValue />
                               </SelectTrigger>
                               <SelectContent>
@@ -333,18 +333,16 @@ export default function CreateVideo() {
                                 ))}
                               </SelectContent>
                             </Select>
-                            {rooms.length > 1 && (
-                              <button
-                                onClick={() => removeRoom(room.id)}
-                                className="ml-auto p-2 text-slate-400 hover:text-red-500 transition-colors"
-                                data-testid={`remove-room-${room.id}`}
-                              >
-                                <Trash2 className="w-4 h-4" />
-                              </button>
-                            )}
+                            <button
+                              onClick={() => removeRoom(room.id)}
+                              className="ml-auto p-2 text-slate-400 hover:text-red-500 transition-colors"
+                              data-testid={`remove-room-${room.id}`}
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </button>
                           </div>
 
-                          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
                             {/* Image Upload */}
                             <div>
                               <ImageUpload
