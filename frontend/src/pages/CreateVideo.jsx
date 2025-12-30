@@ -492,14 +492,14 @@ export default function CreateVideo() {
                 transition={{ duration: 0.3 }}
                 data-testid="step-3-content"
               >
-                <Card className="glass-card border-white/40 shadow-2xl rounded-3xl overflow-hidden">
-                  <CardContent className="p-8">
-                    <div className="text-center mb-10">
-                      <div className="w-20 h-20 rounded-full bg-gradient-to-br from-violet-100 to-blue-100 flex items-center justify-center mx-auto mb-4">
-                        <Sparkles className="w-10 h-10 text-violet-600" />
+                <Card className="glass-card border-white/40 shadow-2xl rounded-2xl md:rounded-3xl overflow-hidden">
+                  <CardContent className="p-4 md:p-8">
+                    <div className="text-center mb-6 md:mb-10">
+                      <div className="w-16 h-16 md:w-20 md:h-20 rounded-full bg-gradient-to-br from-violet-100 to-blue-100 flex items-center justify-center mx-auto mb-4">
+                        <Sparkles className="w-8 h-8 md:w-10 md:h-10 text-violet-600" />
                       </div>
-                      <h2 className="text-2xl font-bold text-slate-900 font-manrope">Video Üretmeye Hazır!</h2>
-                      <p className="text-slate-500 mt-2">Seçimlerinizi gözden geçirin ve video üretimini başlatın</p>
+                      <h2 className="text-xl md:text-2xl font-bold text-slate-900 font-manrope">Video Üretmeye Hazır!</h2>
+                      <p className="text-slate-500 mt-2 text-sm md:text-base">Seçimlerinizi gözden geçirin ve video üretimini başlatın</p>
                     </div>
 
                     {/* Example Video Preview - Mobile Mockup */}
