@@ -73,12 +73,7 @@ export default function CreateVideo() {
       ]);
       setRoomTypes(roomTypesRes.data);
       setCharacters(charactersRes.data);
-      
-      // Add initial room
-      if (roomTypesRes.data.length > 0) {
-        const salon = roomTypesRes.data.find(r => r.id === 'salon') || roomTypesRes.data[0];
-        addRoomWithType(salon);
-      }
+      // No auto-add room - user will select from dropdown
     } catch (error) {
       console.error("Error fetching data:", error);
       toast.error("Veri yüklenirken hata oluştu");
