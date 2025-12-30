@@ -83,16 +83,16 @@ export default function Dashboard() {
         <div className="relative z-10">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
             <div>
-              <h1 className="text-3xl md:text-4xl font-bold text-white font-manrope tracking-tight mb-3">
+              <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white font-manrope tracking-tight mb-2 md:mb-3">
                 Profesyonel Video Sihirbazı
               </h1>
-              <p className="text-white/80 text-lg max-w-xl">
+              <p className="text-white/80 text-base md:text-lg max-w-xl">
                 Sadece 3 basit adımda emlak portföyünüz için etkileyici bir tanıtım videosu oluşturun.
               </p>
             </div>
             <Link to="/create-video">
               <Button 
-                className="bg-white text-violet-600 hover:bg-white/90 shadow-xl shadow-black/10 font-semibold gap-2 px-8 py-6 text-lg rounded-full"
+                className="w-full md:w-auto bg-white text-violet-600 hover:bg-white/90 shadow-xl shadow-black/10 font-semibold gap-2 px-6 md:px-8 py-5 md:py-6 text-base md:text-lg rounded-full"
                 data-testid="create-video-btn"
               >
                 <Sparkles className="w-5 h-5" />
