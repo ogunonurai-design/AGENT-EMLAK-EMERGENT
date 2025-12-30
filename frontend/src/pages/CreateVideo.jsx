@@ -518,25 +518,25 @@ export default function CreateVideo() {
                             <div className="absolute top-0 left-1/2 -translate-x-1/2 w-24 md:w-32 h-5 md:h-7 bg-slate-900 rounded-b-xl md:rounded-b-2xl z-20" />
                             
                             {/* Phone Screen */}
-                            <div className="relative w-full h-full bg-white rounded-[2.2rem] overflow-hidden">
+                            <div className="relative w-full h-full bg-white rounded-[1.5rem] md:rounded-[2.2rem] overflow-hidden">
                               {/* Instagram-like Header */}
-                              <div className="bg-white border-b border-slate-100 px-4 py-3 flex items-center justify-between">
-                                <div className="flex items-center gap-3">
-                                  <div className="w-8 h-8 rounded-full bg-gradient-to-br from-violet-600 to-blue-500 flex items-center justify-center">
-                                    <Sparkles className="w-4 h-4 text-white" />
+                              <div className="bg-white border-b border-slate-100 px-3 md:px-4 py-2 md:py-3 flex items-center justify-between">
+                                <div className="flex items-center gap-2 md:gap-3">
+                                  <div className="w-6 h-6 md:w-8 md:h-8 rounded-full bg-gradient-to-br from-violet-600 to-blue-500 flex items-center justify-center">
+                                    <Sparkles className="w-3 h-3 md:w-4 md:h-4 text-white" />
                                   </div>
                                   <div>
-                                    <p className="text-xs font-semibold text-slate-900">agent_emlak</p>
-                                    <p className="text-[10px] text-slate-500">Sponsorlu</p>
+                                    <p className="text-[10px] md:text-xs font-semibold text-slate-900">agent_emlak</p>
+                                    <p className="text-[8px] md:text-[10px] text-slate-500">Sponsorlu</p>
                                   </div>
                                 </div>
-                                <MoreVertical className="w-4 h-4 text-slate-400" />
+                                <MoreVertical className="w-3 h-3 md:w-4 md:h-4 text-slate-400" />
                               </div>
                               
                               {/* Video Area - Example Video */}
                               <div 
                                 className="relative bg-slate-900 cursor-pointer" 
-                                style={{ height: '320px' }} 
+                                style={{ height: '250px' }} 
                                 data-testid="example-video-container"
                                 onClick={() => {
                                   setVideoMuted(!videoMuted);
@@ -556,36 +556,36 @@ export default function CreateVideo() {
                                   <source src="https://customer-assets.emergentagent.com/job_a6205360-e67f-4706-871d-fdf8728fd96f/artifacts/nh10f7f5_video%201.mp4" type="video/mp4" />
                                 </video>
                                 {/* Sound Toggle Indicator */}
-                                <div className="absolute bottom-3 right-3 w-8 h-8 rounded-full bg-black/50 flex items-center justify-center backdrop-blur-sm transition-all hover:bg-black/70">
+                                <div className="absolute bottom-2 right-2 md:bottom-3 md:right-3 w-6 h-6 md:w-8 md:h-8 rounded-full bg-black/50 flex items-center justify-center backdrop-blur-sm transition-all hover:bg-black/70">
                                   {videoMuted ? (
-                                    <VolumeX className="w-4 h-4 text-white" />
+                                    <VolumeX className="w-3 h-3 md:w-4 md:h-4 text-white" />
                                   ) : (
-                                    <Volume2 className="w-4 h-4 text-white" />
+                                    <Volume2 className="w-3 h-3 md:w-4 md:h-4 text-white" />
                                   )}
                                 </div>
                                 {/* Tap for sound hint */}
                                 {videoMuted && (
                                   <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                                    <div className="bg-black/40 backdrop-blur-sm rounded-full px-4 py-2 flex items-center gap-2 animate-pulse">
-                                      <VolumeX className="w-4 h-4 text-white" />
-                                      <span className="text-white text-xs font-medium">Ses için dokun</span>
+                                    <div className="bg-black/40 backdrop-blur-sm rounded-full px-3 py-1 md:px-4 md:py-2 flex items-center gap-2 animate-pulse">
+                                      <VolumeX className="w-3 h-3 md:w-4 md:h-4 text-white" />
+                                      <span className="text-white text-[10px] md:text-xs font-medium">Ses için dokun</span>
                                     </div>
                                   </div>
                                 )}
                               </div>
                               
                               {/* Instagram-like Actions */}
-                              <div className="bg-white px-4 py-3 border-t border-slate-100">
-                                <div className="flex items-center justify-between mb-2">
-                                  <div className="flex items-center gap-4">
-                                    <Heart className="w-5 h-5 text-slate-700" />
-                                    <MessageCircle className="w-5 h-5 text-slate-700" />
-                                    <Send className="w-5 h-5 text-slate-700" />
+                              <div className="bg-white px-3 md:px-4 py-2 md:py-3 border-t border-slate-100">
+                                <div className="flex items-center justify-between mb-1 md:mb-2">
+                                  <div className="flex items-center gap-3 md:gap-4">
+                                    <Heart className="w-4 h-4 md:w-5 md:h-5 text-slate-700" />
+                                    <MessageCircle className="w-4 h-4 md:w-5 md:h-5 text-slate-700" />
+                                    <Send className="w-4 h-4 md:w-5 md:h-5 text-slate-700" />
                                   </div>
-                                  <Bookmark className="w-5 h-5 text-slate-700" />
+                                  <Bookmark className="w-4 h-4 md:w-5 md:h-5 text-slate-700" />
                                 </div>
-                                <p className="text-xs font-semibold text-slate-900">1.234 beğenme</p>
-                                <p className="text-xs text-slate-600 mt-1">
+                                <p className="text-[10px] md:text-xs font-semibold text-slate-900">1.234 beğenme</p>
+                                <p className="text-[10px] md:text-xs text-slate-600 mt-1 line-clamp-1">
                                   <span className="font-semibold">agent_emlak</span> {videoTitle}
                                 </p>
                               </div>
