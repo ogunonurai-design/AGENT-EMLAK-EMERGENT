@@ -449,35 +449,38 @@ export default function CreateVideo() {
                       <p className="text-slate-500 mt-2 text-sm md:text-base">Videonuzu sunacak yapay zeka karakterini belirleyin</p>
                     </div>
 
-                    <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-6">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
                       {characters.map((character) => (
                         <motion.div
                           key={character.id}
                           whileHover={{ scale: 1.02, y: -4 }}
                           onClick={() => setSelectedCharacter(character.id)}
-                          className={`relative rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 ${
+                          className={`relative rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 bg-white border ${
                             selectedCharacter === character.id
-                              ? "ring-4 ring-violet-500 ring-offset-2 shadow-2xl shadow-violet-500/20"
-                              : "hover:shadow-xl"
+                              ? "ring-4 ring-violet-500 ring-offset-2 shadow-2xl shadow-violet-500/20 border-violet-500"
+                              : "border-slate-200 hover:shadow-xl hover:border-slate-300"
                           }`}
                           data-testid={`character-${character.id}`}
                         >
-                          <div className="aspect-[3/4] bg-slate-100">
+                          <div className="aspect-[4/3] bg-slate-100">
                             <img
                               src={character.image_url}
                               alt={character.name}
                               className="w-full h-full object-cover"
                             />
                           </div>
-                          <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent p-3 md:p-6">
-                            <h3 className="text-white font-semibold text-sm md:text-lg">{character.name}</h3>
-                            <p className="text-white/70 text-xs md:text-sm">{character.language}</p>
-                          </div>
-                          {selectedCharacter === character.id && (
-                            <div className="absolute top-2 right-2 md:top-4 md:right-4 w-8 h-8 md:w-10 md:h-10 bg-gradient-to-br from-violet-600 to-blue-500 rounded-full flex items-center justify-center shadow-lg">
-                              <Check className="w-4 h-4 md:w-5 md:h-5 text-white" />
+                          <div className="p-4">
+                            <div className="flex items-center justify-between mb-2">
+                              <h3 className="font-semibold text-slate-900">{character.name}</h3>
+                              {selectedCharacter === character.id && (
+                                <div className="w-6 h-6 bg-gradient-to-br from-violet-600 to-blue-500 rounded-full flex items-center justify-center">
+                                  <Check className="w-4 h-4 text-white" />
+                                </div>
+                              )}
                             </div>
-                          )}
+                            <p className="text-violet-600 text-sm mb-2">{character.language}</p>
+                            <p className="text-slate-500 text-xs leading-relaxed">{character.bio}</p>
+                          </div>
                         </motion.div>
                       ))}
                     </div>
