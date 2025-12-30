@@ -16,8 +16,13 @@ const management = [
 
 export default function SidebarLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const navigate = useNavigate();
 
   const closeSidebar = () => setSidebarOpen(false);
+
+  const handleLogout = () => {
+    navigate("/");
+  };
 
   return (
     <div className="min-h-screen bg-slate-50">
