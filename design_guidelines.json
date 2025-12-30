@@ -1,200 +1,185 @@
 {
-  "design_system": {
-    "identity": {
-      "name": "Agent Emlak",
-      "archetype": "The Architect's Studio",
-      "vibe": "Trustworthy, Precision, Sunlight, Professional",
-      "theme_mode": "light"
-    },
-    "typography": {
-      "font_family": {
-        "heading": "Manrope, sans-serif",
-        "body": "Inter, sans-serif"
-      },
-      "scale": {
-        "h1": "text-4xl font-bold tracking-tight lg:text-5xl",
-        "h2": "text-3xl font-semibold tracking-tight",
-        "h3": "text-2xl font-semibold tracking-tight",
-        "p": "text-base leading-7 text-slate-600",
-        "small": "text-sm font-medium leading-none"
-      },
-      "imports": [
-        "@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');"
-      ]
-    },
-    "colors": {
-      "palette": {
-        "primary": {
-          "DEFAULT": "#0f172a",
-          "foreground": "#f8fafc",
-          "description": "Slate 900 - Deep Authority"
-        },
-        "secondary": {
-          "DEFAULT": "#f1f5f9",
-          "foreground": "#0f172a",
-          "description": "Slate 100 - Soft Structure"
-        },
-        "accent": {
-          "DEFAULT": "#f59e0b",
-          "foreground": "#ffffff",
-          "description": "Amber 500 - Sunlight/Gold Action"
-        },
-        "background": "#f8fafc",
-        "surface": "#ffffff",
-        "border": "#e2e8f0",
-        "muted": "#64748b",
-        "success": "#10b981",
-        "error": "#ef4444"
-      },
-      "gradients": {
-        "subtle_fade": "bg-gradient-to-b from-white to-slate-50",
-        "glass_surface": "bg-white/80 backdrop-blur-md border border-white/20 shadow-sm"
-      }
-    },
-    "layout": {
-      "spacing": {
-        "container_padding": "p-6 md:p-10",
-        "section_gap": "gap-8",
-        "element_gap": "gap-4"
-      },
-      "radius": {
-        "default": "rounded-lg",
-        "button": "rounded-md",
-        "card": "rounded-xl"
-      },
-      "grid_systems": {
-        "dashboard": "grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6",
-        "wizard": "max-w-3xl mx-auto flex flex-col gap-8"
-      }
-    },
-    "components": {
-      "buttons": {
-        "primary": "bg-slate-900 text-white hover:bg-slate-800 shadow-lg shadow-slate-900/20 transition-all active:scale-95",
-        "secondary": "bg-white text-slate-900 border border-slate-200 hover:bg-slate-50 hover:border-slate-300 transition-all",
-        "accent": "bg-amber-500 text-white hover:bg-amber-600 shadow-lg shadow-amber-500/20 font-bold tracking-wide"
-      },
-      "cards": {
-        "base": "bg-white border border-slate-100 shadow-sm hover:shadow-md transition-shadow duration-300",
-        "interactive": "cursor-pointer hover:border-amber-500/50 hover:ring-2 hover:ring-amber-500/10 transition-all"
-      },
-      "inputs": {
-        "base": "bg-white border-slate-200 focus:border-slate-900 focus:ring-slate-900/10 transition-all placeholder:text-slate-400"
-      }
-    },
-    "assets": {
-      "icons": "lucide-react",
-      "images": {
-        "characters": [
-          {
-            "name": "Ahmet Bey",
-            "role": "Kıdemli Danışman",
-            "url": "https://images.unsplash.com/photo-1604783125462-37d81c7385e6?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NjZ8MHwxfHNlYXJjaHwyfHxwcm9mZXNzaW9uYWwlMjByZWFsJTIwZXN0YXRlJTIwYWdlbnQlMjBwb3J0cmFpdCUyMHN0dWRpbyUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzY3MTMwMTc5fDA&ixlib=rb-4.1.0&q=85",
-            "category": "character"
-          },
-          {
-            "name": "Zeynep Hanım",
-            "role": "Satış Uzmanı",
-            "url": "https://images.unsplash.com/photo-1637180810749-10ec192315d4?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NjZ8MHwxfHNlYXJjaHw0fHxwcm9mZXNzaW9uYWwlMjByZWFsJTIwZXN0YXRlJTIwYWdlbnQlMjBwb3J0cmFpdCUyMHN0dWRpbyUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzY3MTMwMTc5fDA&ixlib=rb-4.1.0&q=85",
-            "category": "character"
-          },
-          {
-            "name": "Can Bey",
-            "role": "Mimar & Danışman",
-            "url": "https://images.unsplash.com/photo-1675277714353-376f525d935a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NjZ8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjByZWFsJTIwZXN0YXRlJTIwYWdlbnQlMjBwb3J0cmFpdCUyMHN0dWRpbyUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzY3MTMwMTc5fDA&ixlib=rb-4.1.0&q=85",
-            "category": "character"
-          }
-        ],
-        "rooms": {
-          "living_room": "https://images.unsplash.com/photo-1757262798677-ab4af4455a58?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDF8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBicmlnaHQlMjBsaXZpbmclMjByb29tJTIwaW50ZXJpb3IlMjBsdXh1cnl8ZW58MHx8fHwxNzY3MTMwMTgxfDA&ixlib=rb-4.1.0&q=85",
-          "kitchen": "https://images.unsplash.com/photo-1668026694348-b73c5eb5e299?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Nzd8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBraXRjaGVuJTIwaW50ZXJpb3IlMjBkZXNpZ258ZW58MHx8fHwxNzY3MTMwMTgzfDA&ixlib=rb-4.1.0&q=85",
-          "bedroom": "https://images.unsplash.com/photo-1757262798623-a215e869d708?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDF8MHwxfHNlYXJjaHwyfHxtb2Rlcm4lMjBicmlnaHQlMjBsaXZpbmclMjByb29tJTIwaW50ZXJpb3IlMjBsdXh1cnl8ZW58MHx8fHwxNzY3MTMwMTgxfDA&ixlib=rb-4.1.0&q=85"
-        }
-      }
-    }
-  },
-  "pages": {
-    "dashboard": {
-      "path": "/dashboard",
-      "layout": "SidebarLayout",
-      "sections": [
-        {
-          "name": "Stats Overview",
-          "type": "grid",
-          "cols": 4,
-          "items": ["Total Videos", "Active Listings", "Views", "Credits"]
-        },
-        {
-          "name": "Recent Videos",
-          "type": "grid",
-          "cols": 3,
-          "component": "VideoCard"
-        },
-        {
-          "name": "Quick Actions",
-          "type": "flex",
-          "items": ["Create New Video"]
-        }
-      ]
-    },
-    "video_wizard": {
-      "path": "/create-video",
-      "layout": "WizardLayout",
-      "steps": [
-        {
-          "id": 1,
-          "title": "Mekan Seçimi",
-          "description": "Evin bölümlerini ekleyin ve fotoğrafları yükleyin.",
-          "actions": ["Select Room Type (Salon, Mutfak, etc.)", "Upload Image", "Add Another Room"]
-        },
-        {
-          "id": 2,
-          "title": "İçerik & Stil",
-          "description": "Her oda için asistanın ne söyleyeceğini belirleyin.",
-          "actions": ["Enter Prompt per Room", "Select Font", "Select Text Color"]
-        },
-        {
-          "id": 3,
-          "title": "Asistan Seçimi",
-          "description": "Videonuzu sunacak karakteri seçin.",
-          "actions": ["Select Character Card"]
-        }
-      ]
-    }
-  },
-  "instructions_to_main_agent": {
-    "general": [
-      "Use 'Manrope' for all headings and 'Inter' for body text.",
-      "Implement a 'SidebarLayout' component that persists across pages.",
-      "Use the 'lucide-react' library for icons (Home, Video, Plus, User, Settings).",
-      "Ensure all text is in Turkish as per the requirements.",
-      "Use the provided image URLs for the character selection and placeholder room images.",
-      "The 'Video Generate' button should be prominent (Amber-500).",
-      "For the Wizard, use a state machine approach (Step 1 -> Step 2 -> Step 3).",
-      "Mock the video generation process with a loading state and then show a success message."
-    ],
-    "styling_rules": [
-      "Do NOT use pure black (#000000). Use Slate-900 (#0f172a).",
-      "Add subtle borders to cards (border-slate-100).",
-      "Use generous padding (p-6 or p-8) inside cards.",
-      "Inputs should have a focus ring of Slate-900/10.",
-      "Active states in the wizard should be highlighted with the Accent color (Amber-500)."
-    ],
-    "accessibility": [
-      "Ensure contrast ratios are met (Slate-600 on White is safe).",
-      "All images must have alt text.",
-      "Interactive elements must have focus states."
+  "identity": {
+    "persona": "E1: The Anti-AI Designer",
+    "mission": "Create a 'Magical' Real Estate Video Generation Dashboard that feels alive, not just functional.",
+    "principles": [
+      "Fusion over Imitation: Mix SaaS utility with 'Dreamy' aesthetics.",
+      "Emotion First: The user is creating a dream home video; the UI should feel inspiring.",
+      "Content is King: The images and videos take center stage; UI recedes.",
+      "Negative Space: generous padding to create a luxury feel."
     ]
   },
-  "universal_guidelines": {
-    "do_not": [
-      "Do not use gradients for backgrounds. Keep it clean and flat/subtle.",
-      "Do not use generic 'Lorem Ipsum'. Use realistic Turkish real estate text.",
-      "Do not make the sidebar dark. Keep it white with a border."
-    ],
-    "must_do": [
-      "Use 'sonner' for toast notifications.",
-      "Use 'shadcn/ui' components for Select, Input, Button, Card, Dialog.",
-      "Add 'data-testid' to all interactive elements."
-    ]
-  }
+  "theme": {
+    "mode": "light",
+    "strategy": "Soft Utility with Magical Accents",
+    "background": "bg-slate-50",
+    "surface": "bg-white",
+    "primary_color": "Violet-600 (#7C3AED)",
+    "secondary_color": "Blue-500 (#3B82F6)",
+    "accent_gradient": "bg-gradient-to-r from-violet-600 to-blue-500"
+  },
+  "typography": {
+    "headings": {
+      "font_family": "Manrope, sans-serif",
+      "weights": ["600", "700", "800"],
+      "usage": "All page titles, section headers, and wizard step titles.",
+      "classes": "font-manrope tracking-tight text-slate-900"
+    },
+    "body": {
+      "font_family": "Inter, sans-serif",
+      "weights": ["400", "500"],
+      "usage": "Paragraphs, labels, inputs, and list items.",
+      "classes": "font-inter text-slate-600"
+    },
+    "special": {
+      "font_family": "Manrope",
+      "usage": "Big numbers in stats, 'Generating...' text.",
+      "classes": "font-manrope font-extrabold tracking-tighter"
+    }
+  },
+  "colors": {
+    "palette": {
+      "primary": {
+        "DEFAULT": "#7C3AED",
+        "foreground": "#FFFFFF",
+        "hover": "#6D28D9"
+      },
+      "secondary": {
+        "DEFAULT": "#3B82F6",
+        "foreground": "#FFFFFF"
+      },
+      "background": "#F8FAFC",
+      "surface": "#FFFFFF",
+      "text": {
+        "primary": "#0F172A",
+        "secondary": "#475569",
+        "muted": "#94A3B8"
+      },
+      "border": "#E2E8F0",
+      "success": "#10B981",
+      "warning": "#F59E0B",
+      "error": "#EF4444"
+    },
+    "gradients": {
+      "brand": "bg-gradient-to-r from-violet-600 to-blue-500",
+      "brand_text": "bg-clip-text text-transparent bg-gradient-to-r from-violet-600 to-blue-500",
+      "surface_glass": "bg-white/80 backdrop-blur-xl border border-white/20 shadow-xl"
+    }
+  },
+  "layout": {
+    "dashboard_grid": {
+      "type": "Bento Grid",
+      "classes": "grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6 p-8",
+      "rules": "Use col-span-2 for the main 'Create Video' action card. Use col-span-1 for stats and recent items."
+    },
+    "wizard_container": {
+      "type": "Centered Floating Card",
+      "classes": "max-w-4xl mx-auto mt-10 bg-white/80 backdrop-blur-xl rounded-2xl shadow-2xl border border-white/50 p-8 relative overflow-hidden",
+      "rules": "The wizard must feel like it's floating. Use a subtle animated gradient background behind it."
+    },
+    "spacing": {
+      "container_padding": "p-8 md:p-12",
+      "section_gap": "gap-8",
+      "item_gap": "gap-4"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-gradient-to-r from-violet-600 to-blue-500 text-white shadow-lg shadow-violet-500/30 hover:shadow-violet-500/50 hover:scale-[1.02] transition-all duration-300 rounded-full px-8 py-3 font-semibold",
+      "secondary": "bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 hover:border-slate-300 transition-all duration-200 rounded-full px-6 py-2 font-medium",
+      "ghost": "text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-full px-4 py-2"
+    },
+    "cards": {
+      "base": "bg-white rounded-xl border border-slate-100 shadow-sm hover:shadow-md transition-all duration-300",
+      "interactive": "cursor-pointer hover:-translate-y-1 hover:shadow-xl hover:shadow-violet-500/10 hover:border-violet-200 transition-all duration-300 group",
+      "glass": "bg-white/70 backdrop-blur-lg border border-white/40 shadow-lg"
+    },
+    "inputs": {
+      "base": "bg-white border border-slate-200 rounded-lg px-4 py-3 focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500 transition-all outline-none placeholder:text-slate-400"
+    },
+    "wizard_stepper": {
+      "container": "flex items-center justify-between mb-12 relative",
+      "step_active": "w-10 h-10 rounded-full bg-violet-600 text-white flex items-center justify-center font-bold shadow-lg shadow-violet-500/30 z-10",
+      "step_completed": "w-10 h-10 rounded-full bg-emerald-500 text-white flex items-center justify-center z-10",
+      "step_inactive": "w-10 h-10 rounded-full bg-slate-100 text-slate-400 border border-slate-200 flex items-center justify-center z-10",
+      "line_background": "absolute top-1/2 left-0 w-full h-1 bg-slate-100 -z-0",
+      "line_progress": "absolute top-1/2 left-0 h-1 bg-violet-600 -z-0 transition-all duration-500"
+    }
+  },
+  "motion": {
+    "library": "framer-motion",
+    "page_transition": {
+      "initial": { "opacity": 0, "y": 20 },
+      "animate": { "opacity": 1, "y": 0 },
+      "exit": { "opacity": 0, "y": -20 },
+      "transition": { "duration": 0.4, "ease": "easeOut" }
+    },
+    "stagger": {
+      "container": {
+        "hidden": { "opacity": 0 },
+        "show": {
+          "opacity": 1,
+          "transition": { "staggerChildren": 0.1 }
+        }
+      },
+      "item": {
+        "hidden": { "opacity": 0, "y": 20 },
+        "show": { "opacity": 1, "y": 0 }
+      }
+    },
+    "hover_lift": {
+      "scale": 1.02,
+      "y": -4,
+      "transition": { "type": "spring", "stiffness": 400, "damping": 17 }
+    }
+  },
+  "assets": {
+    "images": {
+      "hero_background": {
+        "url": "https://images.pexels.com/photos/35445090/pexels-photo-35445090.jpeg",
+        "alt": "Abstract Soft Purple Gradient",
+        "usage": "Background for the Wizard page and Hero section (use with overlay)"
+      },
+      "room_living": {
+        "url": "https://images.pexels.com/photos/6603475/pexels-photo-6603475.jpeg",
+        "alt": "Modern Bright Living Room",
+        "usage": "Room Selection Option 1"
+      },
+      "room_bedroom": {
+        "url": "https://images.pexels.com/photos/6204562/pexels-photo-6204562.jpeg",
+        "alt": "Cozy Bedroom",
+        "usage": "Room Selection Option 2"
+      },
+      "agent_female": {
+        "url": "https://images.pexels.com/photos/30781750/pexels-photo-30781750.jpeg",
+        "alt": "Professional Female Agent",
+        "usage": "Character Selection Option 1"
+      },
+      "agent_male": {
+        "url": "https://images.pexels.com/photos/30781740/pexels-photo-30781740.jpeg",
+        "alt": "Professional Male Agent",
+        "usage": "Character Selection Option 2"
+      }
+    },
+    "icons": {
+      "library": "lucide-react",
+      "preferred": ["Home", "Video", "User", "Settings", "Sparkles", "Upload", "Check", "ChevronRight", "Play"]
+    }
+  },
+  "instructions_to_main_agent": [
+    "1. SETUP: Ensure 'framer-motion' and 'lucide-react' are installed.",
+    "2. STYLING: Update 'tailwind.config.js' to include the new colors (violet, blue) and fonts (Manrope).",
+    "3. LAYOUT: Refactor the Dashboard to use the 'Bento Grid' layout defined above.",
+    "4. WIZARD: Build the 'Video Generation Wizard' as a multi-step component. Use the 'glassmorphism' style for the container.",
+    "5. ANIMATION: Apply 'framer-motion' to all page transitions and list entrances. The app must feel 'alive'.",
+    "6. IMAGES: Use the provided Pexels URLs for the mock data. DO NOT use placeholders.",
+    "7. DATA-TESTID: Add 'data-testid' to all interactive elements (buttons, inputs, cards) for testing."
+  ],
+  "universal_guidelines": [
+    "Avoid generic 'Bootstrap' layouts. Use asymmetry and whitespace.",
+    "Never use pure black (#000000). Use Slate-900 (#0F172A).",
+    "Always add hover states to interactive elements.",
+    "Use 'sonner' for toast notifications.",
+    "Ensure all text has sufficient contrast (APCA/WCAG AA)."
+  ]
 }
