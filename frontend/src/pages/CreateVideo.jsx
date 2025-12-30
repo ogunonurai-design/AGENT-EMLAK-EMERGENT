@@ -1,17 +1,18 @@
 import { useState, useEffect, useRef } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { 
-  Check, ChevronRight, Upload, Plus, Trash2, 
+  Check, ChevronRight, ChevronLeft, Upload, Plus, Trash2, 
   Sofa, CookingPot, Bed, Bath, Sun, Baby, Monitor, Car,
-  Type, Palette, Loader2
+  Type, Palette, Loader2, Sparkles, HelpCircle
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
+import { motion, AnimatePresence } from "framer-motion";
 import axios from "axios";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
@@ -21,23 +22,25 @@ const ROOM_ICONS = {
 };
 
 const FONTS = [
+  { id: "montserrat", name: "Montserrat", family: "Montserrat, sans-serif" },
   { id: "inter", name: "Inter", family: "Inter, sans-serif" },
   { id: "manrope", name: "Manrope", family: "Manrope, sans-serif" },
-  { id: "roboto", name: "Roboto", family: "Roboto, sans-serif" },
   { id: "poppins", name: "Poppins", family: "Poppins, sans-serif" },
 ];
 
 const TEXT_COLORS = [
   { id: "white", name: "Beyaz", color: "#ffffff" },
   { id: "black", name: "Siyah", color: "#0f172a" },
-  { id: "amber", name: "Altın", color: "#f59e0b" },
+  { id: "violet", name: "Mor", color: "#7c3aed" },
   { id: "blue", name: "Mavi", color: "#3b82f6" },
 ];
 
+const QUICK_TAGS = ["Geniş", "Doğal Işık Alan", "Manzaralı", "Modern Tasarım"];
+
 const STEPS = [
-  { id: 1, title: "Mekan Seçimi", description: "Odaları ekleyin ve fotoğrafları yükleyin" },
-  { id: 2, title: "İçerik & Stil", description: "Her oda için metin ve stil belirleyin" },
-  { id: 3, title: "Asistan Seçimi", description: "Videonuzu sunacak karakteri seçin" },
+  { id: 1, title: "İçerik & Sahne", description: "Odaları ekleyin ve içerik girin" },
+  { id: 2, title: "Karakter", description: "Sunucu karakteri seçin" },
+  { id: 3, title: "Onay", description: "İnceleyin ve üretin" },
 ];
 
 export default function CreateVideo() {
@@ -48,7 +51,7 @@ export default function CreateVideo() {
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   
-  const [videoTitle, setVideoTitle] = useState("");
+  const [videoTitle, setVideoTitle] = useState("Yeni Emlak Tanıtımı");
   const [rooms, setRooms] = useState([]);
   const [selectedCharacter, setSelectedCharacter] = useState(null);
 
@@ -64,6 +67,12 @@ export default function CreateVideo() {
       ]);
       setRoomTypes(roomTypesRes.data);
       setCharacters(charactersRes.data);
+      
+      // Add initial room
+      if (roomTypesRes.data.length > 0) {
+        const salon = roomTypesRes.data.find(r => r.id === 'salon') || roomTypesRes.data[0];
+        addRoomWithType(salon);
+      }
     } catch (error) {
       console.error("Error fetching data:", error);
       toast.error("Veri yüklenirken hata oluştu");
@@ -72,7 +81,7 @@ export default function CreateVideo() {
     }
   };
 
-  const addRoom = (roomType) => {
+  const addRoomWithType = (roomType) => {
     const newRoom = {
       id: Date.now(),
       room_type: roomType.id,
@@ -81,18 +90,39 @@ export default function CreateVideo() {
       image_url: null,
       image_preview: null,
       prompt: "",
-      font: "inter",
+      font: "montserrat",
       text_color: "#ffffff"
     };
-    setRooms([...rooms, newRoom]);
+    setRooms(prev => [...prev, newRoom]);
+  };
+
+  const addRoom = () => {
+    const salon = roomTypes.find(r => r.id === 'salon') || roomTypes[0];
+    addRoomWithType(salon);
   };
 
   const removeRoom = (roomId) => {
-    setRooms(rooms.filter(r => r.id !== roomId));
+    if (rooms.length > 1) {
+      setRooms(rooms.filter(r => r.id !== roomId));
+    } else {
+      toast.error("En az bir oda gerekli");
+    }
   };
 
   const updateRoom = (roomId, field, value) => {
     setRooms(rooms.map(r => r.id === roomId ? { ...r, [field]: value } : r));
+  };
+
+  const handleRoomTypeChange = (roomId, newTypeId) => {
+    const roomType = roomTypes.find(r => r.id === newTypeId);
+    if (roomType) {
+      setRooms(rooms.map(r => r.id === roomId ? { 
+        ...r, 
+        room_type: roomType.id,
+        room_name: roomType.name,
+        room_icon: roomType.icon
+      } : r));
+    }
   };
 
   const handleImageUpload = (roomId, file) => {
@@ -106,25 +136,28 @@ export default function CreateVideo() {
     }
   };
 
+  const addQuickTag = (roomId, tag) => {
+    const room = rooms.find(r => r.id === roomId);
+    if (room) {
+      const newPrompt = room.prompt ? `${room.prompt} ${tag}` : tag;
+      updateRoom(roomId, "prompt", newPrompt);
+    }
+  };
+
   const canProceed = () => {
     switch (currentStep) {
       case 1:
-        return rooms.length > 0 && rooms.every(r => r.image_url);
+        return rooms.length > 0 && rooms.every(r => r.image_url && r.prompt.trim().length > 0);
       case 2:
-        return rooms.every(r => r.prompt.trim().length > 0) && videoTitle.trim().length > 0;
-      case 3:
         return selectedCharacter !== null;
+      case 3:
+        return true;
       default:
         return false;
     }
   };
 
   const handleSubmit = async () => {
-    if (!canProceed()) {
-      toast.error("Lütfen tüm alanları doldurun");
-      return;
-    }
-
     setSubmitting(true);
     try {
       const videoData = {
@@ -140,7 +173,7 @@ export default function CreateVideo() {
       };
 
       await axios.post(`${API}/videos`, videoData);
-      toast.success("Video oluşturma talebi alındı! İşlem başlatılıyor...");
+      toast.success("Video oluşturma talebi alındı!");
       navigate("/my-videos");
     } catch (error) {
       console.error("Error creating video:", error);
@@ -150,323 +183,388 @@ export default function CreateVideo() {
     }
   };
 
-  const RoomIcon = ({ iconName }) => {
+  const RoomIcon = ({ iconName, className = "w-5 h-5" }) => {
     const Icon = ROOM_ICONS[iconName] || Sofa;
-    return <Icon className="w-5 h-5" />;
+    return <Icon className={className} />;
   };
 
   if (loading) {
     return (
-      <div className="p-6 md:p-10 flex items-center justify-center min-h-[60vh]">
-        <Loader2 className="w-8 h-8 animate-spin text-slate-400" />
+      <div className="p-8 md:p-12 flex items-center justify-center min-h-[60vh]">
+        <Loader2 className="w-8 h-8 animate-spin text-violet-500" />
       </div>
     );
   }
 
   return (
-    <div className="p-6 md:p-10" data-testid="create-video-page">
-      {/* Header */}
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-slate-900 font-manrope tracking-tight">
-          Video Üret
-        </h1>
-        <p className="text-slate-600 mt-1">
-          Emlak videonuzu adım adım oluşturun
-        </p>
-      </div>
+    <div className="min-h-screen animated-gradient-bg" data-testid="create-video-page">
+      <div className="p-8 md:p-12">
+        {/* Header */}
+        <div className="flex items-center justify-between mb-8">
+          <Link to="/dashboard" className="flex items-center gap-2 text-slate-600 hover:text-slate-900 transition-colors">
+            <ChevronLeft className="w-5 h-5" />
+            <span>Geri</span>
+          </Link>
+          <span className="text-sm text-slate-500 font-medium">ADIM {currentStep} / 3</span>
+        </div>
 
-      {/* Step Indicator */}
-      <div className="flex items-center justify-center mb-10" data-testid="step-indicator">
-        {STEPS.map((step, index) => (
-          <div key={step.id} className="flex items-center">
-            <div className="flex flex-col items-center">
-              <div
-                className={`w-10 h-10 rounded-full flex items-center justify-center font-semibold transition-all duration-300 ${
-                  currentStep > step.id
-                    ? "bg-emerald-500 text-white"
-                    : currentStep === step.id
-                    ? "bg-amber-500 text-white"
-                    : "bg-slate-200 text-slate-500"
-                }`}
-                data-testid={`step-${step.id}`}
-              >
-                {currentStep > step.id ? <Check className="w-5 h-5" /> : step.id}
+        {/* Step Indicator */}
+        <div className="flex items-center justify-center mb-12 relative" data-testid="step-indicator">
+          {/* Progress line background */}
+          <div className="absolute top-5 left-1/4 right-1/4 h-1 bg-slate-200 rounded-full -z-10" />
+          {/* Progress line active */}
+          <div 
+            className="absolute top-5 left-1/4 h-1 bg-gradient-to-r from-violet-600 to-blue-500 rounded-full -z-10 transition-all duration-500"
+            style={{ width: `${((currentStep - 1) / 2) * 50}%` }}
+          />
+          
+          <div className="flex items-center justify-between w-full max-w-2xl">
+            {STEPS.map((step, index) => (
+              <div key={step.id} className="flex flex-col items-center relative">
+                <motion.div
+                  initial={{ scale: 0.8 }}
+                  animate={{ scale: 1 }}
+                  className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm transition-all duration-300 z-10 ${
+                    currentStep > step.id
+                      ? "bg-emerald-500 text-white"
+                      : currentStep === step.id
+                      ? "bg-gradient-to-br from-violet-600 to-blue-500 text-white shadow-lg shadow-violet-500/30"
+                      : "bg-slate-100 text-slate-400 border-2 border-slate-200"
+                  }`}
+                  data-testid={`step-${step.id}`}
+                >
+                  {currentStep > step.id ? <Check className="w-5 h-5" /> : step.id}
+                </motion.div>
+                <span className={`text-sm mt-2 font-medium ${
+                  currentStep >= step.id ? "text-slate-900" : "text-slate-400"
+                }`}>
+                  {step.title}
+                </span>
               </div>
-              <span className={`text-sm mt-2 font-medium ${
-                currentStep >= step.id ? "text-slate-900" : "text-slate-400"
-              }`}>
-                {step.title}
-              </span>
-            </div>
-            {index < STEPS.length - 1 && (
-              <div className={`w-20 h-1 mx-3 rounded-full transition-colors ${
-                currentStep > step.id ? "bg-emerald-500" : "bg-slate-200"
-              }`} />
-            )}
-          </div>
-        ))}
-      </div>
-
-      {/* Step Content */}
-      <div className="max-w-4xl mx-auto">
-        {/* Step 1: Room Selection */}
-        {currentStep === 1 && (
-          <div className="animate-fade-in" data-testid="step-1-content">
-            <Card className="border-slate-100 mb-6">
-              <CardHeader>
-                <CardTitle className="text-xl font-manrope">Oda Tipi Seçin</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                  {roomTypes.map((roomType) => (
-                    <button
-                      key={roomType.id}
-                      onClick={() => addRoom(roomType)}
-                      className="flex flex-col items-center gap-2 p-4 rounded-xl border border-slate-200 hover:border-amber-500 hover:bg-amber-50/50 transition-all duration-200"
-                      data-testid={`room-type-${roomType.id}`}
-                    >
-                      <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center text-slate-600">
-                        <RoomIcon iconName={roomType.icon} />
-                      </div>
-                      <span className="text-sm font-medium text-slate-700">{roomType.name}</span>
-                    </button>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Added Rooms */}
-            {rooms.length > 0 && (
-              <Card className="border-slate-100">
-                <CardHeader>
-                  <CardTitle className="text-xl font-manrope">Eklenen Odalar ({rooms.length})</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  {rooms.map((room, index) => (
-                    <div
-                      key={room.id}
-                      className="flex gap-4 p-4 bg-slate-50 rounded-xl border border-slate-200"
-                      data-testid={`added-room-${room.id}`}
-                    >
-                      {/* Room Info */}
-                      <div className="flex items-center gap-3 min-w-[120px]">
-                        <div className="w-10 h-10 rounded-full bg-white border border-slate-200 flex items-center justify-center">
-                          <RoomIcon iconName={room.room_icon} />
-                        </div>
-                        <span className="font-medium text-slate-700">{room.room_name}</span>
-                      </div>
-
-                      {/* Image Upload */}
-                      <div className="flex-1">
-                        <ImageUpload
-                          room={room}
-                          onUpload={(file) => handleImageUpload(room.id, file)}
-                        />
-                      </div>
-
-                      {/* Remove Button */}
-                      <button
-                        onClick={() => removeRoom(room.id)}
-                        className="p-2 text-slate-400 hover:text-red-500 transition-colors"
-                        data-testid={`remove-room-${room.id}`}
-                      >
-                        <Trash2 className="w-5 h-5" />
-                      </button>
-                    </div>
-                  ))}
-                </CardContent>
-              </Card>
-            )}
-          </div>
-        )}
-
-        {/* Step 2: Content & Style */}
-        {currentStep === 2 && (
-          <div className="animate-fade-in space-y-6" data-testid="step-2-content">
-            {/* Video Title */}
-            <Card className="border-slate-100">
-              <CardHeader>
-                <CardTitle className="text-xl font-manrope">Video Başlığı</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <Input
-                  placeholder="Örn: Kadıköy'de Deniz Manzaralı 3+1 Daire"
-                  value={videoTitle}
-                  onChange={(e) => setVideoTitle(e.target.value)}
-                  className="border-slate-200 focus:border-slate-900 focus:ring-slate-900/10"
-                  data-testid="video-title-input"
-                />
-              </CardContent>
-            </Card>
-
-            {/* Room Content */}
-            {rooms.map((room, index) => (
-              <Card key={room.id} className="border-slate-100">
-                <CardHeader className="flex flex-row items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center">
-                    <RoomIcon iconName={room.room_icon} />
-                  </div>
-                  <CardTitle className="text-xl font-manrope">{room.room_name}</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  {/* Image Preview */}
-                  {room.image_preview && (
-                    <div className="aspect-video rounded-xl overflow-hidden bg-slate-100 mb-4">
-                      <img src={room.image_preview} alt={room.room_name} className="w-full h-full object-cover" />
-                    </div>
-                  )}
-
-                  {/* Prompt */}
-                  <div>
-                    <Label className="text-slate-700 mb-2 block">Asistan Metni</Label>
-                    <Textarea
-                      placeholder={`${room.room_name} için asistanın söyleyeceği metin...`}
-                      value={room.prompt}
-                      onChange={(e) => updateRoom(room.id, "prompt", e.target.value)}
-                      className="border-slate-200 focus:border-slate-900 focus:ring-slate-900/10 min-h-[100px]"
-                      data-testid={`room-prompt-${room.id}`}
-                    />
-                  </div>
-
-                  {/* Font & Color */}
-                  <div className="grid grid-cols-2 gap-4">
-                    <div>
-                      <Label className="text-slate-700 mb-2 block flex items-center gap-2">
-                        <Type className="w-4 h-4" /> Yazı Tipi
-                      </Label>
-                      <Select
-                        value={room.font}
-                        onValueChange={(value) => updateRoom(room.id, "font", value)}
-                      >
-                        <SelectTrigger className="border-slate-200" data-testid={`room-font-${room.id}`}>
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {FONTS.map((font) => (
-                            <SelectItem key={font.id} value={font.id}>
-                              <span style={{ fontFamily: font.family }}>{font.name}</span>
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    </div>
-                    <div>
-                      <Label className="text-slate-700 mb-2 block flex items-center gap-2">
-                        <Palette className="w-4 h-4" /> Metin Rengi
-                      </Label>
-                      <Select
-                        value={room.text_color}
-                        onValueChange={(value) => updateRoom(room.id, "text_color", value)}
-                      >
-                        <SelectTrigger className="border-slate-200" data-testid={`room-color-${room.id}`}>
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {TEXT_COLORS.map((color) => (
-                            <SelectItem key={color.id} value={color.color}>
-                              <div className="flex items-center gap-2">
-                                <div
-                                  className="w-4 h-4 rounded-full border border-slate-300"
-                                  style={{ backgroundColor: color.color }}
-                                />
-                                {color.name}
-                              </div>
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
             ))}
           </div>
-        )}
+        </div>
 
-        {/* Step 3: Character Selection */}
-        {currentStep === 3 && (
-          <div className="animate-fade-in" data-testid="step-3-content">
-            <Card className="border-slate-100">
-              <CardHeader>
-                <CardTitle className="text-xl font-manrope">Asistan Karakteri Seçin</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                  {characters.map((character) => (
-                    <div
-                      key={character.id}
-                      onClick={() => setSelectedCharacter(character.id)}
-                      className={`relative rounded-xl overflow-hidden cursor-pointer transition-all duration-300 ${
-                        selectedCharacter === character.id
-                          ? "ring-2 ring-amber-500 ring-offset-2"
-                          : "hover:shadow-lg"
-                      }`}
-                      data-testid={`character-${character.id}`}
-                    >
-                      <div className="aspect-[3/4] bg-slate-100">
-                        <img
-                          src={character.image_url}
-                          alt={character.name}
-                          className="w-full h-full object-cover"
-                        />
+        {/* Step Content */}
+        <div className="max-w-4xl mx-auto">
+          <AnimatePresence mode="wait">
+            {/* Step 1: Room & Content */}
+            {currentStep === 1 && (
+              <motion.div
+                key="step1"
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -20 }}
+                transition={{ duration: 0.3 }}
+                data-testid="step-1-content"
+              >
+                <Card className="glass-card border-white/40 shadow-2xl rounded-3xl overflow-hidden">
+                  <CardContent className="p-8">
+                    <div className="flex items-center justify-between mb-8">
+                      <div>
+                        <h2 className="text-2xl font-bold text-slate-900 font-manrope">Oda & İçerik Bilgileri</h2>
+                        <p className="text-slate-500 mt-1">Videonun ana sahnesini oluşturacak görseli ve metni girin.</p>
                       </div>
-                      <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4">
-                        <h3 className="text-white font-semibold">{character.name}</h3>
-                        <p className="text-white/70 text-sm">{character.role}</p>
-                      </div>
-                      {selectedCharacter === character.id && (
-                        <div className="absolute top-3 right-3 w-8 h-8 bg-amber-500 rounded-full flex items-center justify-center">
-                          <Check className="w-5 h-5 text-white" />
-                        </div>
-                      )}
+                      <Button
+                        onClick={addRoom}
+                        className="bg-gradient-to-r from-violet-600 to-blue-500 text-white rounded-full gap-2 shadow-lg shadow-violet-500/25"
+                        data-testid="add-room-btn"
+                      >
+                        <Plus className="w-4 h-4" />
+                        Oda Ekle
+                      </Button>
                     </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
+
+                    {/* Video Title */}
+                    <div className="mb-8">
+                      <Label className="text-slate-500 text-xs uppercase tracking-wider mb-2 block">PROJE BAŞLIĞI</Label>
+                      <Input
+                        value={videoTitle}
+                        onChange={(e) => setVideoTitle(e.target.value)}
+                        className="border-slate-200 rounded-xl h-12 text-lg"
+                        data-testid="video-title-input"
+                      />
+                    </div>
+
+                    {/* Rooms */}
+                    <div className="space-y-6">
+                      {rooms.map((room, index) => (
+                        <motion.div
+                          key={room.id}
+                          initial={{ opacity: 0, y: 20 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          className="p-6 bg-white rounded-2xl border border-slate-100 shadow-sm"
+                          data-testid={`room-${room.id}`}
+                        >
+                          <div className="flex items-center gap-4 mb-6">
+                            <div className="w-3 h-3 rounded-full bg-violet-500" />
+                            <Select
+                              value={room.room_type}
+                              onValueChange={(value) => handleRoomTypeChange(room.id, value)}
+                            >
+                              <SelectTrigger className="w-40 border-0 bg-transparent text-lg font-semibold p-0 h-auto" data-testid={`room-type-select-${room.id}`}>
+                                <SelectValue />
+                              </SelectTrigger>
+                              <SelectContent>
+                                {roomTypes.map((type) => (
+                                  <SelectItem key={type.id} value={type.id}>
+                                    {type.name}
+                                  </SelectItem>
+                                ))}
+                              </SelectContent>
+                            </Select>
+                            {rooms.length > 1 && (
+                              <button
+                                onClick={() => removeRoom(room.id)}
+                                className="ml-auto p-2 text-slate-400 hover:text-red-500 transition-colors"
+                                data-testid={`remove-room-${room.id}`}
+                              >
+                                <Trash2 className="w-4 h-4" />
+                              </button>
+                            )}
+                          </div>
+
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            {/* Image Upload */}
+                            <div>
+                              <ImageUpload
+                                room={room}
+                                onUpload={(file) => handleImageUpload(room.id, file)}
+                              />
+                            </div>
+
+                            {/* Prompt & Style */}
+                            <div className="space-y-4">
+                              <div>
+                                <div className="flex items-center justify-between mb-2">
+                                  <Label className="text-slate-500 text-xs uppercase tracking-wider">PROMPT / SENARYO</Label>
+                                  <button className="flex items-center gap-1 text-xs text-slate-400 hover:text-violet-600 transition-colors">
+                                    <HelpCircle className="w-3 h-3" />
+                                    Asistan ne konuşsun?
+                                  </button>
+                                </div>
+                                <Textarea
+                                  placeholder={`Örn: Bu geniş salon, yerden tavana pencereleriyle gün boyu ışık alıyor. Modern mobilyalar ve ferah tasarımıyla aileniz için harika bir yaşam alanı sunuyor...`}
+                                  value={room.prompt}
+                                  onChange={(e) => updateRoom(room.id, "prompt", e.target.value)}
+                                  className="border-slate-200 rounded-xl min-h-[120px] resize-none"
+                                  data-testid={`room-prompt-${room.id}`}
+                                />
+                              </div>
+
+                              {/* Font & Color */}
+                              <div className="p-4 bg-slate-50 rounded-xl">
+                                <div className="flex items-center gap-2 mb-3">
+                                  <Type className="w-4 h-4 text-slate-400" />
+                                  <span className="text-xs text-slate-500 uppercase tracking-wider">ALT YAZI ÖZELLEŞTİR (OPSİYONEL)</span>
+                                </div>
+                                <div className="flex items-center gap-4">
+                                  <div className="flex items-center gap-2">
+                                    <Palette className="w-4 h-4 text-slate-400" />
+                                    <input
+                                      type="color"
+                                      value={room.text_color}
+                                      onChange={(e) => updateRoom(room.id, "text_color", e.target.value)}
+                                      className="w-8 h-8 rounded-lg border border-slate-200 cursor-pointer"
+                                    />
+                                    <span className="text-sm text-slate-500">{room.text_color}</span>
+                                  </div>
+                                  <Select
+                                    value={room.font}
+                                    onValueChange={(value) => updateRoom(room.id, "font", value)}
+                                  >
+                                    <SelectTrigger className="w-40 border-slate-200 rounded-lg" data-testid={`room-font-${room.id}`}>
+                                      <SelectValue />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                      {FONTS.map((font) => (
+                                        <SelectItem key={font.id} value={font.id}>
+                                          <span style={{ fontFamily: font.family }}>{font.name}</span>
+                                        </SelectItem>
+                                      ))}
+                                    </SelectContent>
+                                  </Select>
+                                </div>
+                              </div>
+
+                              {/* Quick Tags */}
+                              <div className="flex flex-wrap gap-2">
+                                {QUICK_TAGS.map((tag) => (
+                                  <button
+                                    key={tag}
+                                    onClick={() => addQuickTag(room.id, tag)}
+                                    className="px-3 py-1 rounded-full text-sm font-medium bg-slate-100 text-slate-600 hover:bg-violet-100 hover:text-violet-700 transition-colors"
+                                  >
+                                    {tag}
+                                  </button>
+                                ))}
+                              </div>
+                            </div>
+                          </div>
+                        </motion.div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            )}
+
+            {/* Step 2: Character Selection */}
+            {currentStep === 2 && (
+              <motion.div
+                key="step2"
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -20 }}
+                transition={{ duration: 0.3 }}
+                data-testid="step-2-content"
+              >
+                <Card className="glass-card border-white/40 shadow-2xl rounded-3xl overflow-hidden">
+                  <CardContent className="p-8">
+                    <div className="text-center mb-10">
+                      <h2 className="text-2xl font-bold text-slate-900 font-manrope">Asistan Karakteri Seçin</h2>
+                      <p className="text-slate-500 mt-2">Videonuzu sunacak yapay zeka karakterini belirleyin</p>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                      {characters.map((character) => (
+                        <motion.div
+                          key={character.id}
+                          whileHover={{ scale: 1.02, y: -4 }}
+                          onClick={() => setSelectedCharacter(character.id)}
+                          className={`relative rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 ${
+                            selectedCharacter === character.id
+                              ? "ring-4 ring-violet-500 ring-offset-2 shadow-2xl shadow-violet-500/20"
+                              : "hover:shadow-xl"
+                          }`}
+                          data-testid={`character-${character.id}`}
+                        >
+                          <div className="aspect-[3/4] bg-slate-100">
+                            <img
+                              src={character.image_url}
+                              alt={character.name}
+                              className="w-full h-full object-cover"
+                            />
+                          </div>
+                          <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent p-6">
+                            <h3 className="text-white font-semibold text-lg">{character.name}</h3>
+                            <p className="text-white/70 text-sm">{character.role}</p>
+                          </div>
+                          {selectedCharacter === character.id && (
+                            <div className="absolute top-4 right-4 w-10 h-10 bg-gradient-to-br from-violet-600 to-blue-500 rounded-full flex items-center justify-center shadow-lg">
+                              <Check className="w-5 h-5 text-white" />
+                            </div>
+                          )}
+                        </motion.div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            )}
+
+            {/* Step 3: Review & Generate */}
+            {currentStep === 3 && (
+              <motion.div
+                key="step3"
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -20 }}
+                transition={{ duration: 0.3 }}
+                data-testid="step-3-content"
+              >
+                <Card className="glass-card border-white/40 shadow-2xl rounded-3xl overflow-hidden">
+                  <CardContent className="p-8">
+                    <div className="text-center mb-10">
+                      <div className="w-20 h-20 rounded-full bg-gradient-to-br from-violet-100 to-blue-100 flex items-center justify-center mx-auto mb-4">
+                        <Sparkles className="w-10 h-10 text-violet-600" />
+                      </div>
+                      <h2 className="text-2xl font-bold text-slate-900 font-manrope">Video Üretmeye Hazır!</h2>
+                      <p className="text-slate-500 mt-2">Seçimlerinizi gözden geçirin ve video üretimini başlatın</p>
+                    </div>
+
+                    {/* Summary */}
+                    <div className="bg-slate-50 rounded-2xl p-6 mb-8">
+                      <h3 className="font-semibold text-slate-900 mb-4">Özet</h3>
+                      <div className="grid grid-cols-2 gap-4 text-sm">
+                        <div>
+                          <span className="text-slate-500">Proje Adı:</span>
+                          <span className="ml-2 text-slate-900 font-medium">{videoTitle}</span>
+                        </div>
+                        <div>
+                          <span className="text-slate-500">Oda Sayısı:</span>
+                          <span className="ml-2 text-slate-900 font-medium">{rooms.length}</span>
+                        </div>
+                        <div>
+                          <span className="text-slate-500">Karakter:</span>
+                          <span className="ml-2 text-slate-900 font-medium">
+                            {characters.find(c => c.id === selectedCharacter)?.name || "-"}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Room Previews */}
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                      {rooms.map((room) => (
+                        <div key={room.id} className="aspect-video rounded-xl overflow-hidden bg-slate-100">
+                          {room.image_preview && (
+                            <img src={room.image_preview} alt={room.room_name} className="w-full h-full object-cover" />
+                          )}
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* Generate Button */}
+                    <Button
+                      onClick={handleSubmit}
+                      disabled={submitting}
+                      className="w-full bg-gradient-to-r from-violet-600 to-blue-500 text-white font-semibold py-6 text-lg rounded-full shadow-xl shadow-violet-500/25 hover:shadow-violet-500/40 transition-all btn-shine"
+                      data-testid="generate-video-btn"
+                    >
+                      {submitting ? (
+                        <>
+                          <Loader2 className="w-5 h-5 animate-spin mr-2" />
+                          Video Üretiliyor...
+                        </>
+                      ) : (
+                        <>
+                          <Sparkles className="w-5 h-5 mr-2" />
+                          Video Üret
+                        </>
+                      )}
+                    </Button>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* Navigation Buttons */}
+          <div className="flex justify-between mt-8">
+            <Button
+              variant="outline"
+              onClick={() => setCurrentStep(Math.max(1, currentStep - 1))}
+              disabled={currentStep === 1}
+              className="border-slate-200 rounded-full px-6"
+              data-testid="prev-step-btn"
+            >
+              <ChevronLeft className="w-4 h-4 mr-1" />
+              Geri
+            </Button>
+
+            {currentStep < 3 && (
+              <Button
+                onClick={() => setCurrentStep(currentStep + 1)}
+                disabled={!canProceed()}
+                className="bg-gradient-to-r from-violet-600 to-blue-500 text-white rounded-full px-8 shadow-lg shadow-violet-500/25 disabled:opacity-50 disabled:shadow-none"
+                data-testid="next-step-btn"
+              >
+                Sonraki Adım
+                <ChevronRight className="w-4 h-4 ml-1" />
+              </Button>
+            )}
           </div>
-        )}
-
-        {/* Navigation Buttons */}
-        <div className="flex justify-between mt-8">
-          <Button
-            variant="outline"
-            onClick={() => setCurrentStep(Math.max(1, currentStep - 1))}
-            disabled={currentStep === 1}
-            className="border-slate-200"
-            data-testid="prev-step-btn"
-          >
-            Geri
-          </Button>
-
-          {currentStep < 3 ? (
-            <Button
-              onClick={() => setCurrentStep(currentStep + 1)}
-              disabled={!canProceed()}
-              className="bg-slate-900 hover:bg-slate-800 text-white gap-2"
-              data-testid="next-step-btn"
-            >
-              İleri <ChevronRight className="w-4 h-4" />
-            </Button>
-          ) : (
-            <Button
-              onClick={handleSubmit}
-              disabled={!canProceed() || submitting}
-              className="bg-amber-500 hover:bg-amber-600 text-white font-semibold gap-2 shadow-lg shadow-amber-500/20"
-              data-testid="generate-video-btn"
-            >
-              {submitting ? (
-                <>
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                  İşleniyor...
-                </>
-              ) : (
-                <>
-                  Video Üret
-                </>
-              )}
-            </Button>
-          )}
         </div>
       </div>
     </div>
@@ -491,11 +589,12 @@ function ImageUpload({ room, onUpload }) {
   return (
     <div
       onClick={handleClick}
-      className={`relative rounded-xl overflow-hidden cursor-pointer transition-all duration-200 ${
+      className={`relative rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 aspect-video ${
         room.image_preview
-          ? "aspect-video"
-          : "border-2 border-dashed border-slate-300 hover:border-amber-500 hover:bg-amber-50/30 p-4"
+          ? ""
+          : "border-2 border-dashed border-slate-200 hover:border-violet-400 bg-slate-50/50 hover:bg-violet-50/30"
       }`}
+      data-testid={`image-upload-zone-${room.id}`}
     >
       {room.image_preview ? (
         <img
@@ -504,9 +603,9 @@ function ImageUpload({ room, onUpload }) {
           className="w-full h-full object-cover"
         />
       ) : (
-        <div className="flex items-center justify-center gap-2 text-slate-500">
-          <Upload className="w-5 h-5" />
-          <span className="text-sm">Fotoğraf Yükle</span>
+        <div className="absolute inset-0 flex flex-col items-center justify-center text-slate-400">
+          <Upload className="w-8 h-8 mb-2" />
+          <span className="text-sm font-medium">Fotoğraf Yükle</span>
         </div>
       )}
       <input
