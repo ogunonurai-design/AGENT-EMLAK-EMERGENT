@@ -148,13 +148,70 @@ const SHOWCASE_VIDEOS = [
 
 export default function HomePage() {
   const [videoMuted, setVideoMuted] = useState(true);
+  const [selectedVideo, setSelectedVideo] = useState(null);
+  const [modalMuted, setModalMuted] = useState(true);
   const videoRef = useRef(null);
+  const modalVideoRef = useRef(null);
+  const scrollRef = useRef(null);
+
+  // Auto-scroll effect for showcase videos
+  useEffect(() => {
+    const scrollContainer = scrollRef.current;
+    if (!scrollContainer) return;
+
+    let animationId;
+    let scrollPosition = 0;
+    const scrollSpeed = 0.5;
+
+    const animate = () => {
+      scrollPosition += scrollSpeed;
+      if (scrollPosition >= scrollContainer.scrollWidth / 2) {
+        scrollPosition = 0;
+      }
+      scrollContainer.scrollLeft = scrollPosition;
+      animationId = requestAnimationFrame(animate);
+    };
+
+    animationId = requestAnimationFrame(animate);
+
+    const handleMouseEnter = () => cancelAnimationFrame(animationId);
+    const handleMouseLeave = () => {
+      scrollPosition = scrollContainer.scrollLeft;
+      animationId = requestAnimationFrame(animate);
+    };
+
+    scrollContainer.addEventListener('mouseenter', handleMouseEnter);
+    scrollContainer.addEventListener('mouseleave', handleMouseLeave);
+
+    return () => {
+      cancelAnimationFrame(animationId);
+      scrollContainer.removeEventListener('mouseenter', handleMouseEnter);
+      scrollContainer.removeEventListener('mouseleave', handleMouseLeave);
+    };
+  }, []);
 
   const toggleSound = () => {
     setVideoMuted(!videoMuted);
     if (videoRef.current) {
       videoRef.current.muted = !videoMuted;
     }
+  };
+
+  const toggleModalSound = () => {
+    setModalMuted(!modalMuted);
+    if (modalVideoRef.current) {
+      modalVideoRef.current.muted = !modalMuted;
+    }
+  };
+
+  const openVideoModal = (video) => {
+    setSelectedVideo(video);
+    setModalMuted(true);
+  };
+
+  const closeVideoModal = () => {
+    setSelectedVideo(null);
+    setModalMuted(true);
   };
 
   return (
