@@ -294,6 +294,60 @@ export default function Characters() {
         </motion.div>
       )}
 
+      {/* Character Detail Dialog */}
+      <Dialog open={detailDialogOpen} onOpenChange={setDetailDialogOpen}>
+        <DialogContent className="sm:max-w-lg rounded-2xl p-0 overflow-hidden">
+          {selectedCharacter && (
+            <>
+              <div className="aspect-[4/3] bg-slate-100 relative">
+                <img 
+                  src={selectedCharacter.image_url} 
+                  alt={selectedCharacter.name} 
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4">
+                  <h2 className="text-2xl font-bold text-white font-manrope">{selectedCharacter.name}</h2>
+                  <div className="flex items-center gap-2 text-white/80 mt-1">
+                    <Globe className="w-4 h-4" />
+                    <span>{selectedCharacter.language}</span>
+                  </div>
+                </div>
+              </div>
+              <div className="p-6">
+                <h3 className="text-sm font-medium text-slate-500 uppercase tracking-wider mb-2">Biyografi</h3>
+                <p className="text-slate-700 leading-relaxed">{selectedCharacter.bio}</p>
+                
+                <div className="flex gap-2 mt-6">
+                  <Button
+                    variant="outline"
+                    className="flex-1 rounded-full"
+                    onClick={() => {
+                      setDetailDialogOpen(false);
+                      handleOpenDialog(selectedCharacter);
+                    }}
+                  >
+                    <Pencil className="w-4 h-4 mr-2" />
+                    Düzenle
+                  </Button>
+                  <Button
+                    variant="outline"
+                    className="rounded-full text-red-600 hover:text-red-700 hover:bg-red-50"
+                    onClick={() => {
+                      setDetailDialogOpen(false);
+                      setCharacterToDelete(selectedCharacter.id);
+                      setDeleteDialogOpen(true);
+                    }}
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </Button>
+                </div>
+              </div>
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
+
       {/* Add/Edit Dialog */}
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
         <DialogContent className="sm:max-w-md rounded-2xl">
