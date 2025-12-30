@@ -104,14 +104,71 @@ ROOM_TYPES = [
     RoomType(id="garaj", name="Garaj", icon="Car"),
 ]
 
+# Character CRUD Models
+class CharacterCreate(BaseModel):
+    name: str
+    role: str
+    image_url: str
+
+class CharacterUpdate(BaseModel):
+    name: Optional[str] = None
+    role: Optional[str] = None
+    image_url: Optional[str] = None
+
 # Routes
 @api_router.get("/")
 async def root():
     return {"message": "Agent Emlak API"}
 
+# Initialize default characters if not exist
+async def init_characters():
+    count = await db.characters.count_documents({})
+    if count == 0:
+        await db.characters.insert_many(DEFAULT_CHARACTERS)
+
 @api_router.get("/characters", response_model=List[Character])
 async def get_characters():
-    return CHARACTERS
+    await init_characters()
+    characters = await db.characters.find({}, {"_id": 0}).to_list(100)
+    return characters
+
+@api_router.post("/characters", response_model=Character)
+async def create_character(character: CharacterCreate):
+    new_character = {
+        "id": str(uuid.uuid4()),
+        "name": character.name,
+        "role": character.role,
+        "image_url": character.image_url
+    }
+    await db.characters.insert_one(new_character)
+    return Character(**new_character)
+
+@api_router.put("/characters/{character_id}", response_model=Character)
+async def update_character(character_id: str, character: CharacterUpdate):
+    update_data = {k: v for k, v in character.model_dump().items() if v is not None}
+    
+    if not update_data:
+        raise HTTPException(status_code=400, detail="Güncellenecek veri yok")
+    
+    result = await db.characters.update_one(
+        {"id": character_id},
+        {"$set": update_data}
+    )
+    
+    if result.matched_count == 0:
+        raise HTTPException(status_code=404, detail="Karakter bulunamadı")
+    
+    updated = await db.characters.find_one({"id": character_id}, {"_id": 0})
+    return Character(**updated)
+
+@api_router.delete("/characters/{character_id}")
+async def delete_character(character_id: str):
+    result = await db.characters.delete_one({"id": character_id})
+    
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Karakter bulunamadı")
+    
+    return {"message": "Karakter silindi"}
 
 @api_router.get("/room-types", response_model=List[RoomType])
 async def get_room_types():
