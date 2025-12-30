@@ -434,6 +434,73 @@ export default function HomePage() {
 
       {/* Features */}
       <section id="ozellikler" className="py-20 px-4 sm:px-6 lg:px-8 bg-slate-50">
+
+      {/* Video Showcase Section */}
+      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-white to-slate-50 overflow-hidden">
+        <div className="max-w-7xl mx-auto mb-12">
+          <div className="text-center">
+            <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 font-manrope mb-4">
+              Agent Emlak ile Oluşturulmuş Videolar
+            </h2>
+            <p className="text-lg text-slate-600 max-w-2xl mx-auto">
+              Müşterilerimizin oluşturduğu profesyonel emlak tanıtım videolarını keşfedin
+            </p>
+          </div>
+        </div>
+
+        {/* Scrolling Videos */}
+        <div 
+          ref={scrollRef}
+          className="flex gap-6 overflow-x-auto scrollbar-hide pb-4"
+          style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+        >
+          {/* Duplicate videos for infinite scroll effect */}
+          {[...SHOWCASE_VIDEOS, ...SHOWCASE_VIDEOS].map((video, index) => (
+            <div
+              key={`${video.id}-${index}`}
+              className="flex-shrink-0 cursor-pointer group"
+              onClick={() => openVideoModal(video)}
+            >
+              {/* Mobile Phone Mockup */}
+              <div className="relative w-[200px] md:w-[240px]">
+                <div className="relative bg-slate-900 rounded-[2rem] p-2 shadow-2xl">
+                  {/* Phone Notch */}
+                  <div className="absolute top-0 left-1/2 -translate-x-1/2 w-20 h-5 bg-slate-900 rounded-b-xl z-20" />
+                  
+                  {/* Phone Screen */}
+                  <div className="relative w-full rounded-[1.5rem] overflow-hidden bg-white" style={{ aspectRatio: '9/16' }}>
+                    <video
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      className="w-full h-full object-cover"
+                    >
+                      <source src={video.videoUrl} type="video/mp4" />
+                    </video>
+                    
+                    {/* Overlay on hover */}
+                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                      <div className="w-14 h-14 bg-white/90 rounded-full flex items-center justify-center transform scale-75 group-hover:scale-100 transition-transform">
+                        <Play className="w-6 h-6 text-violet-600 ml-1" />
+                      </div>
+                    </div>
+
+                    {/* Video Info */}
+                    <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4">
+                      <p className="text-white text-sm font-medium line-clamp-1">{video.title}</p>
+                      <p className="text-white/70 text-xs">{video.location}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Features Content */}
+      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-slate-50">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 font-manrope mb-4">
