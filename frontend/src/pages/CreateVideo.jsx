@@ -604,9 +604,9 @@ export default function CreateVideo() {
                     </div>
 
                     {/* Summary */}
-                    <div className="bg-slate-50 rounded-2xl p-6 mb-8">
-                      <h3 className="font-semibold text-slate-900 mb-4">Özet</h3>
-                      <div className="grid grid-cols-2 gap-4 text-sm">
+                    <div className="bg-slate-50 rounded-xl md:rounded-2xl p-4 md:p-6 mb-6 md:mb-8">
+                      <h3 className="font-semibold text-slate-900 mb-3 md:mb-4 text-sm md:text-base">Özet</h3>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4 text-sm">
                         <div>
                           <span className="text-slate-500">Proje Adı:</span>
                           <span className="ml-2 text-slate-900 font-medium">{videoTitle}</span>
