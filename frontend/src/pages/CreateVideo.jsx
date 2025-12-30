@@ -629,12 +629,12 @@ export default function CreateVideo() {
                       <h3 className="font-semibold text-slate-900 mb-3 md:mb-4 text-sm md:text-base">Seçilen Odalar</h3>
                       <div className="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-4">
                         {rooms.map((room) => (
-                          <div key={room.id} className="relative aspect-video rounded-xl overflow-hidden bg-slate-100 group">
+                          <div key={room.id} className="relative aspect-video rounded-lg md:rounded-xl overflow-hidden bg-slate-100 group">
                             {room.image_preview && (
                               <img src={room.image_preview} alt={room.room_name} className="w-full h-full object-cover" />
                             )}
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-3">
-                              <span className="text-white text-sm font-medium">{room.room_name}</span>
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-2 md:p-3">
+                              <span className="text-white text-xs md:text-sm font-medium">{room.room_name}</span>
                             </div>
                           </div>
                         ))}
