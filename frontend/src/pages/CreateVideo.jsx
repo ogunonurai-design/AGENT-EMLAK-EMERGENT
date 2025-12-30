@@ -645,7 +645,7 @@ export default function CreateVideo() {
                     <Button
                       onClick={handleSubmit}
                       disabled={submitting}
-                      className="w-full bg-gradient-to-r from-violet-600 to-blue-500 text-white font-semibold py-6 text-lg rounded-full shadow-xl shadow-violet-500/25 hover:shadow-violet-500/40 transition-all btn-shine"
+                      className="w-full bg-gradient-to-r from-violet-600 to-blue-500 text-white font-semibold py-5 md:py-6 text-base md:text-lg rounded-full shadow-xl shadow-violet-500/25 hover:shadow-violet-500/40 transition-all btn-shine"
                       data-testid="generate-video-btn"
                     >
                       {submitting ? (
