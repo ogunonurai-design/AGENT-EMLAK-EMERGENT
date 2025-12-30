@@ -625,9 +625,9 @@ export default function CreateVideo() {
                     </div>
 
                     {/* Room Previews */}
-                    <div className="mb-8">
-                      <h3 className="font-semibold text-slate-900 mb-4">Seçilen Odalar</h3>
-                      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div className="mb-6 md:mb-8">
+                      <h3 className="font-semibold text-slate-900 mb-3 md:mb-4 text-sm md:text-base">Seçilen Odalar</h3>
+                      <div className="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-4">
                         {rooms.map((room) => (
                           <div key={room.id} className="relative aspect-video rounded-xl overflow-hidden bg-slate-100 group">
                             {room.image_preview && (
