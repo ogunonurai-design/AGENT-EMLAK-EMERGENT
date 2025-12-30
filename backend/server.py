@@ -56,7 +56,8 @@ class Video(BaseModel):
 class Character(BaseModel):
     id: str
     name: str
-    role: str
+    language: str
+    bio: str
     image_url: str
 
 class RoomType(BaseModel):
