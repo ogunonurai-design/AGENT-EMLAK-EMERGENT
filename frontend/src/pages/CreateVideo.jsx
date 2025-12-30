@@ -125,8 +125,12 @@ export default function CreateVideo() {
     if (file) {
       const reader = new FileReader();
       reader.onload = (e) => {
-        updateRoom(roomId, "image_preview", e.target.result);
-        updateRoom(roomId, "image_url", e.target.result);
+        const imageData = e.target.result;
+        setRooms(prevRooms => prevRooms.map(r => 
+          r.id === roomId 
+            ? { ...r, image_preview: imageData, image_url: imageData }
+            : r
+        ));
       };
       reader.readAsDataURL(file);
     }
