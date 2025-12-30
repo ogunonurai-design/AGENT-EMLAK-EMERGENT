@@ -5,6 +5,7 @@ import SidebarLayout from "@/components/layout/SidebarLayout";
 import Dashboard from "@/pages/Dashboard";
 import CreateVideo from "@/pages/CreateVideo";
 import MyVideos from "@/pages/MyVideos";
+import Characters from "@/pages/Characters";
 
 function App() {
   return (
@@ -16,6 +17,7 @@ function App() {
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/create-video" element={<CreateVideo />} />
             <Route path="/my-videos" element={<MyVideos />} />
+            <Route path="/characters" element={<Characters />} />
           </Route>
         </Routes>
       </BrowserRouter>
