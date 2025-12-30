@@ -72,12 +72,12 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="p-8 md:p-12" data-testid="dashboard-page">
+    <div className="p-4 md:p-8 lg:p-12" data-testid="dashboard-page">
       {/* Hero Section */}
       <motion.div 
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative mb-12 p-8 md:p-12 rounded-3xl overflow-hidden bg-gradient-to-br from-violet-600 via-violet-500 to-blue-500"
+        className="relative mb-8 md:mb-12 p-6 md:p-8 lg:p-12 rounded-2xl md:rounded-3xl overflow-hidden bg-gradient-to-br from-violet-600 via-violet-500 to-blue-500"
       >
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48cGF0dGVybiBpZD0iYSIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBwYXR0ZXJuVHJhbnNmb3JtPSJyb3RhdGUoNDUpIj48cGF0aCBkPSJNLTEwIDMwaDYwdi0xaC02MHoiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wNSkiLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYSkiLz48L3N2Zz4=')] opacity-50" />
         <div className="relative z-10">
