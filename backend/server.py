@@ -70,26 +70,26 @@ class StatsResponse(BaseModel):
     total_views: int
     credits: int
 
-# Predefined characters
-CHARACTERS = [
-    Character(
-        id="ahmet",
-        name="Ahmet Bey",
-        role="Kıdemli Danışman",
-        image_url="https://images.unsplash.com/photo-1604783125462-37d81c7385e6?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NjZ8MHwxfHNlYXJjaHwyfHxwcm9mZXNzaW9uYWwlMjByZWFsJTIwZXN0YXRlJTIwYWdlbnQlMjBwb3J0cmFpdCUyMHN0dWRpbyUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzY3MTMwMTc5fDA&ixlib=rb-4.1.0&q=85"
-    ),
-    Character(
-        id="zeynep",
-        name="Zeynep Hanım",
-        role="Satış Uzmanı",
-        image_url="https://images.unsplash.com/photo-1637180810749-10ec192315d4?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NjZ8MHwxfHNlYXJjaHw0fHxwcm9mZXNzaW9uYWwlMjByZWFsJTIwZXN0YXRlJTIwYWdlbnQlMjBwb3J0cmFpdCUyMHN0dWRpbyUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzY3MTMwMTc5fDA&ixlib=rb-4.1.0&q=85"
-    ),
-    Character(
-        id="can",
-        name="Can Bey",
-        role="Mimar & Danışman",
-        image_url="https://images.unsplash.com/photo-1675277714353-376f525d935a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NjZ8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjByZWFsJTIwZXN0YXRlJTIwYWdlbnQlMjBwb3J0cmFpdCUyMHN0dWRpbyUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzY3MTMwMTc5fDA&ixlib=rb-4.1.0&q=85"
-    )
+# Predefined characters - will be stored in DB
+DEFAULT_CHARACTERS = [
+    {
+        "id": "ahmet",
+        "name": "Ahmet Bey",
+        "role": "Kıdemli Danışman",
+        "image_url": "https://images.unsplash.com/photo-1604783125462-37d81c7385e6?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NjZ8MHwxfHNlYXJjaHwyfHxwcm9mZXNzaW9uYWwlMjByZWFsJTIwZXN0YXRlJTIwYWdlbnQlMjBwb3J0cmFpdCUyMHN0dWRpbyUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzY3MTMwMTc5fDA&ixlib=rb-4.1.0&q=85"
+    },
+    {
+        "id": "zeynep",
+        "name": "Zeynep Hanım",
+        "role": "Satış Uzmanı",
+        "image_url": "https://images.unsplash.com/photo-1637180810749-10ec192315d4?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NjZ8MHwxfHNlYXJjaHw0fHxwcm9mZXNzaW9uYWwlMjByZWFsJTIwZXN0YXRlJTIwYWdlbnQlMjBwb3J0cmFpdCUyMHN0dWRpbyUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzY3MTMwMTc5fDA&ixlib=rb-4.1.0&q=85"
+    },
+    {
+        "id": "can",
+        "name": "Can Bey",
+        "role": "Mimar & Danışman",
+        "image_url": "https://images.unsplash.com/photo-1675277714353-376f525d935a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NjZ8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjByZWFsJTIwZXN0YXRlJTIwYWdlbnQlMjBwb3J0cmFpdCUyMHN0dWRpbyUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzY3MTMwMTc5fDA&ixlib=rb-4.1.0&q=85"
+    }
 ]
 
 # Predefined room types
