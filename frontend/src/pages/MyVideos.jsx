@@ -146,16 +146,16 @@ export default function MyVideos() {
           animate={{ opacity: 1, y: 0 }}
         >
           <Card className="border-slate-100 border-dashed bg-slate-50/50" data-testid="empty-videos">
-            <CardContent className="py-20 text-center">
-              <div className="w-24 h-24 rounded-3xl bg-gradient-to-br from-violet-100 to-blue-100 flex items-center justify-center mx-auto mb-6">
-                <Video className="w-12 h-12 text-violet-500" />
+            <CardContent className="py-12 md:py-20 text-center px-4">
+              <div className="w-20 h-20 md:w-24 md:h-24 rounded-3xl bg-gradient-to-br from-violet-100 to-blue-100 flex items-center justify-center mx-auto mb-4 md:mb-6">
+                <Video className="w-10 h-10 md:w-12 md:h-12 text-violet-500" />
               </div>
-              <h3 className="text-2xl font-bold text-slate-900 mb-3 font-manrope">Henüz video yok</h3>
-              <p className="text-slate-500 mb-8 max-w-md mx-auto">
-                İlk emlak videonuzu oluşturmak için hemen başlayın. Sadece birkaç adımda profesyonel videolar elde edin.
+              <h3 className="text-xl md:text-2xl font-bold text-slate-900 mb-2 md:mb-3 font-manrope">Henüz video yok</h3>
+              <p className="text-slate-500 mb-6 md:mb-8 max-w-md mx-auto text-sm md:text-base">
+                İlk emlak videonuzu oluşturmak için hemen başlayın.
               </p>
               <Link to="/create-video">
-                <Button className="bg-gradient-to-r from-violet-600 to-blue-500 text-white gap-2 font-semibold rounded-full px-8 shadow-lg shadow-violet-500/25">
+                <Button className="bg-gradient-to-r from-violet-600 to-blue-500 text-white gap-2 font-semibold rounded-full px-6 md:px-8 shadow-lg shadow-violet-500/25">
                   <Sparkles className="w-4 h-4" />
                   Video Oluştur
                 </Button>
