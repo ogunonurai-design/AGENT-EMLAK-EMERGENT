@@ -449,38 +449,74 @@ export default function CreateVideo() {
                       <p className="text-slate-500 mt-2 text-sm md:text-base">Videonuzu sunacak yapay zeka karakterini belirleyin</p>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+                    <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
                       {characters.map((character) => (
                         <motion.div
                           key={character.id}
                           whileHover={{ scale: 1.02, y: -4 }}
-                          onClick={() => setSelectedCharacter(character.id)}
-                          className={`relative rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 bg-white border ${
-                            selectedCharacter === character.id
-                              ? "ring-4 ring-violet-500 ring-offset-2 shadow-2xl shadow-violet-500/20 border-violet-500"
-                              : "border-slate-200 hover:shadow-xl hover:border-slate-300"
-                          }`}
+                          className="relative"
                           data-testid={`character-${character.id}`}
                         >
-                          <div className="aspect-[4/3] bg-slate-100">
-                            <img
-                              src={character.image_url}
-                              alt={character.name}
-                              className="w-full h-full object-cover"
-                            />
-                          </div>
-                          <div className="p-4">
-                            <div className="flex items-center justify-between mb-2">
-                              <h3 className="font-semibold text-slate-900">{character.name}</h3>
-                              {selectedCharacter === character.id && (
-                                <div className="w-6 h-6 bg-gradient-to-br from-violet-600 to-blue-500 rounded-full flex items-center justify-center">
-                                  <Check className="w-4 h-4 text-white" />
-                                </div>
-                              )}
+                          <div
+                            onClick={() => setSelectedCharacter(character.id)}
+                            className={`relative rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 ${
+                              selectedCharacter === character.id
+                                ? "ring-4 ring-violet-500 ring-offset-2 shadow-2xl shadow-violet-500/20"
+                                : "hover:shadow-xl"
+                            }`}
+                          >
+                            {/* 9:16 Aspect Ratio Image */}
+                            <div className="aspect-[9/16] bg-slate-100">
+                              <img
+                                src={character.image_url}
+                                alt={character.name}
+                                className="w-full h-full object-cover"
+                              />
                             </div>
-                            <p className="text-violet-600 text-sm mb-2">{character.language}</p>
-                            <p className="text-slate-500 text-xs leading-relaxed">{character.bio}</p>
+                            
+                            {/* Overlay with text */}
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-4">
+                              <div className="flex items-start justify-between">
+                                <div>
+                                  <h3 className="text-white font-semibold text-base md:text-lg">{character.name}</h3>
+                                  <p className="text-violet-300 text-sm">{character.language}</p>
+                                </div>
+                                {selectedCharacter === character.id && (
+                                  <div className="w-8 h-8 bg-gradient-to-br from-violet-600 to-blue-500 rounded-full flex items-center justify-center shadow-lg flex-shrink-0">
+                                    <Check className="w-4 h-4 text-white" />
+                                  </div>
+                                )}
+                              </div>
+                            </div>
                           </div>
+                          
+                          {/* More Details Button */}
+                          <button
+                            onClick={() => setExpandedCharacter(expandedCharacter === character.id ? null : character.id)}
+                            className="w-full mt-2 py-2 text-xs text-slate-500 hover:text-violet-600 transition-colors flex items-center justify-center gap-1"
+                          >
+                            {expandedCharacter === character.id ? (
+                              <>Gizle <ChevronUp className="w-3 h-3" /></>
+                            ) : (
+                              <>Daha fazla detay <ChevronDown className="w-3 h-3" /></>
+                            )}
+                          </button>
+                          
+                          {/* Expanded Bio */}
+                          <AnimatePresence>
+                            {expandedCharacter === character.id && (
+                              <motion.div
+                                initial={{ opacity: 0, height: 0 }}
+                                animate={{ opacity: 1, height: "auto" }}
+                                exit={{ opacity: 0, height: 0 }}
+                                className="overflow-hidden"
+                              >
+                                <div className="p-3 bg-slate-50 rounded-xl text-xs text-slate-600 leading-relaxed">
+                                  {character.bio}
+                                </div>
+                              </motion.div>
+                            )}
+                          </AnimatePresence>
                         </motion.div>
                       ))}
                     </div>
