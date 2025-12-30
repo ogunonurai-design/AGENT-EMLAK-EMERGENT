@@ -113,6 +113,39 @@ const STEPS = [
   }
 ];
 
+const SHOWCASE_VIDEOS = [
+  {
+    id: 1,
+    title: "Kadıköy'de Deniz Manzaralı Daire",
+    location: "Kadıköy, İstanbul",
+    videoUrl: "https://customer-assets.emergentagent.com/job_a6205360-e67f-4706-871d-fdf8728fd96f/artifacts/nh10f7f5_video%201.mp4"
+  },
+  {
+    id: 2,
+    title: "Beşiktaş'ta Modern Rezidans",
+    location: "Beşiktaş, İstanbul",
+    videoUrl: "https://customer-assets.emergentagent.com/job_a6205360-e67f-4706-871d-fdf8728fd96f/artifacts/nh10f7f5_video%201.mp4"
+  },
+  {
+    id: 3,
+    title: "Ataşehir'de Lüks Villa",
+    location: "Ataşehir, İstanbul",
+    videoUrl: "https://customer-assets.emergentagent.com/job_a6205360-e67f-4706-871d-fdf8728fd96f/artifacts/nh10f7f5_video%201.mp4"
+  },
+  {
+    id: 4,
+    title: "Bağdat Caddesi Rezidans",
+    location: "Maltepe, İstanbul",
+    videoUrl: "https://customer-assets.emergentagent.com/job_a6205360-e67f-4706-871d-fdf8728fd96f/artifacts/nh10f7f5_video%201.mp4"
+  },
+  {
+    id: 5,
+    title: "Çeşme'de Yazlık Villa",
+    location: "Çeşme, İzmir",
+    videoUrl: "https://customer-assets.emergentagent.com/job_a6205360-e67f-4706-871d-fdf8728fd96f/artifacts/nh10f7f5_video%201.mp4"
+  }
+];
+
 export default function HomePage() {
   const [videoMuted, setVideoMuted] = useState(true);
   const videoRef = useRef(null);
