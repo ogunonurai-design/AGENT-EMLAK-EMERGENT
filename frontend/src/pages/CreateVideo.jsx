@@ -62,6 +62,7 @@ export default function CreateVideo() {
   const [videoTitle, setVideoTitle] = useState("Yeni Emlak Tanıtımı");
   const [rooms, setRooms] = useState([]);
   const [selectedCharacter, setSelectedCharacter] = useState(null);
+  const [expandedCharacter, setExpandedCharacter] = useState(null);
   const [videoMuted, setVideoMuted] = useState(true);
   const exampleVideoRef = useRef(null);
 
