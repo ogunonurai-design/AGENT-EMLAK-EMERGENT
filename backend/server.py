@@ -75,20 +75,23 @@ class StatsResponse(BaseModel):
 DEFAULT_CHARACTERS = [
     {
         "id": "ahmet",
-        "name": "Ahmet Bey",
-        "role": "Kıdemli Danışman",
+        "name": "Ahmet Yılmaz",
+        "language": "Türkçe",
+        "bio": "35 yaş, güler yüzlü ve samimi. Detaylara önem veren, güven veren bir anlatım tarzı.",
         "image_url": "https://images.unsplash.com/photo-1604783125462-37d81c7385e6?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NjZ8MHwxfHNlYXJjaHwyfHxwcm9mZXNzaW9uYWwlMjByZWFsJTIwZXN0YXRlJTIwYWdlbnQlMjBwb3J0cmFpdCUyMHN0dWRpbyUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzY3MTMwMTc5fDA&ixlib=rb-4.1.0&q=85"
     },
     {
         "id": "zeynep",
-        "name": "Zeynep Hanım",
-        "role": "Satış Uzmanı",
+        "name": "Zeynep Kaya",
+        "language": "Türkçe",
+        "bio": "28 yaş, enerjik ve profesyonel. Modern ve dinamik sunum tarzıyla dikkat çeker.",
         "image_url": "https://images.unsplash.com/photo-1637180810749-10ec192315d4?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NjZ8MHwxfHNlYXJjaHw0fHxwcm9mZXNzaW9uYWwlMjByZWFsJTIwZXN0YXRlJTIwYWdlbnQlMjBwb3J0cmFpdCUyMHN0dWRpbyUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzY3MTMwMTc5fDA&ixlib=rb-4.1.0&q=85"
     },
     {
         "id": "can",
-        "name": "Can Bey",
-        "role": "Mimar & Danışman",
+        "name": "Can Demir",
+        "language": "Türkçe",
+        "bio": "42 yaş, sakin ve bilgili. Teknik detayları anlaşılır şekilde aktaran uzman bir ses.",
         "image_url": "https://images.unsplash.com/photo-1675277714353-376f525d935a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NjZ8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjByZWFsJTIwZXN0YXRlJTIwYWdlbnQlMjBwb3J0cmFpdCUyMHN0dWRpbyUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzY3MTMwMTc5fDA&ixlib=rb-4.1.0&q=85"
     }
 ]
