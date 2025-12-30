@@ -272,7 +272,11 @@ export default function Characters() {
                 
                 <CardContent className="p-4">
                   <h3 className="font-semibold text-slate-900 text-sm md:text-base">{character.name}</h3>
-                  <p className="text-slate-500 text-xs md:text-sm">{character.role}</p>
+                  <div className="flex items-center gap-1 text-violet-600 text-xs md:text-sm mt-1">
+                    <Globe className="w-3 h-3" />
+                    <span>{character.language}</span>
+                  </div>
+                  <p className="text-slate-500 text-xs mt-2 line-clamp-2">{character.bio}</p>
                 </CardContent>
               </Card>
             </motion.div>
