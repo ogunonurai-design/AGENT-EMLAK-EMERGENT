@@ -236,8 +236,12 @@ export default function Characters() {
           {characters.map((character) => (
             <motion.div key={character.id} variants={item}>
               <Card 
-                className="border-slate-100 overflow-hidden hover:shadow-2xl hover:shadow-violet-500/10 transition-all duration-300 hover:-translate-y-1 group"
+                className="border-slate-100 overflow-hidden hover:shadow-2xl hover:shadow-violet-500/10 transition-all duration-300 hover:-translate-y-1 group cursor-pointer"
                 data-testid={`character-card-${character.id}`}
+                onClick={() => {
+                  setSelectedCharacter(character);
+                  setDetailDialogOpen(true);
+                }}
               >
                 <div className="aspect-[3/4] bg-slate-100 relative">
                   <img
@@ -252,7 +256,10 @@ export default function Characters() {
                       size="sm"
                       variant="secondary"
                       className="rounded-full bg-white/90 hover:bg-white"
-                      onClick={() => handleOpenDialog(character)}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleOpenDialog(character);
+                      }}
                       data-testid={`edit-character-${character.id}`}
                     >
                       <Pencil className="w-4 h-4" />
@@ -261,7 +268,8 @@ export default function Characters() {
                       size="sm"
                       variant="secondary"
                       className="rounded-full bg-white/90 hover:bg-red-50 hover:text-red-600"
-                      onClick={() => {
+                      onClick={(e) => {
+                        e.stopPropagation();
                         setCharacterToDelete(character.id);
                         setDeleteDialogOpen(true);
                       }}
