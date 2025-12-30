@@ -62,7 +62,8 @@ export default function Characters() {
   
   const [formData, setFormData] = useState({
     name: "",
-    role: "",
+    language: "Türkçe",
+    bio: "",
     image_url: ""
   });
   const [imagePreview, setImagePreview] = useState(null);
