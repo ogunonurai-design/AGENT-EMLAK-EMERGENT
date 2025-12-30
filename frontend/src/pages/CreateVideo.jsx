@@ -5,7 +5,7 @@ import {
   Sofa, CookingPot, Bed, Bath, Sun, Baby, Monitor, Car,
   Type, Palette, Loader2, Sparkles, HelpCircle, LayoutGrid,
   Play, Heart, MessageCircle, Send, Bookmark, MoreVertical,
-  Volume2, VolumeX
+  Volume2, VolumeX, ChevronDown, ChevronUp
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
