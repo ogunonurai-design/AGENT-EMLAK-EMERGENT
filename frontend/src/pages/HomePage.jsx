@@ -653,6 +653,84 @@ export default function HomePage() {
           </div>
         </div>
       </footer>
+
+      {/* Video Modal */}
+      <AnimatePresence>
+        {selectedVideo && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+            onClick={closeVideoModal}
+          >
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              className="relative max-w-sm w-full"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Close Button */}
+              <button
+                onClick={closeVideoModal}
+                className="absolute -top-12 right-0 w-10 h-10 bg-white/20 hover:bg-white/30 rounded-full flex items-center justify-center transition-colors"
+              >
+                <X className="w-6 h-6 text-white" />
+              </button>
+
+              {/* Mobile Phone Mockup - Large */}
+              <div className="relative bg-slate-900 rounded-[3rem] p-3 shadow-2xl">
+                {/* Phone Notch */}
+                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-28 h-7 bg-slate-900 rounded-b-2xl z-20" />
+                
+                {/* Phone Screen */}
+                <div 
+                  className="relative w-full rounded-[2.2rem] overflow-hidden bg-white cursor-pointer" 
+                  style={{ aspectRatio: '9/16' }}
+                  onClick={toggleModalSound}
+                >
+                  <video
+                    ref={modalVideoRef}
+                    autoPlay
+                    loop
+                    muted={modalMuted}
+                    playsInline
+                    className="w-full h-full object-cover"
+                  >
+                    <source src={selectedVideo.videoUrl} type="video/mp4" />
+                  </video>
+                  
+                  {/* Sound Toggle */}
+                  <div className="absolute bottom-20 right-4 w-10 h-10 rounded-full bg-black/50 flex items-center justify-center backdrop-blur-sm">
+                    {modalMuted ? (
+                      <VolumeX className="w-5 h-5 text-white" />
+                    ) : (
+                      <Volume2 className="w-5 h-5 text-white" />
+                    )}
+                  </div>
+
+                  {/* Tap for sound hint */}
+                  {modalMuted && (
+                    <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                      <div className="bg-black/40 backdrop-blur-sm rounded-full px-4 py-2 flex items-center gap-2 animate-pulse">
+                        <VolumeX className="w-4 h-4 text-white" />
+                        <span className="text-white text-sm font-medium">Ses için tıkla</span>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Video Info */}
+                  <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-6">
+                    <p className="text-white text-lg font-semibold">{selectedVideo.title}</p>
+                    <p className="text-white/70 text-sm">{selectedVideo.location}</p>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
