@@ -532,13 +532,17 @@ export default function CreateVideo() {
                                 <MoreVertical className="w-4 h-4 text-slate-400" />
                               </div>
                               
-                              {/* Video Area - Empty for user to add */}
-                              <div className="relative aspect-[9/16] bg-slate-100" data-testid="example-video-container">
-                                {/* Placeholder for video - user will add their own */}
-                                <div className="absolute inset-0 flex flex-col items-center justify-center text-slate-400">
-                                  <Play className="w-12 h-12 mb-2" />
-                                  <p className="text-xs">Örnek Video</p>
-                                </div>
+                              {/* Video Area - Example Video */}
+                              <div className="relative bg-slate-900" style={{ height: '320px' }} data-testid="example-video-container">
+                                <video
+                                  className="w-full h-full object-cover"
+                                  autoPlay
+                                  loop
+                                  muted
+                                  playsInline
+                                >
+                                  <source src="https://customer-assets.emergentagent.com/job_a6205360-e67f-4706-871d-fdf8728fd96f/artifacts/nh10f7f5_video%201.mp4" type="video/mp4" />
+                                </video>
                               </div>
                               
                               {/* Instagram-like Actions */}
