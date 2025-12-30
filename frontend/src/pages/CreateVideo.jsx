@@ -257,14 +257,30 @@ export default function CreateVideo() {
                         <h2 className="text-2xl font-bold text-slate-900 font-manrope">Oda & İçerik Bilgileri</h2>
                         <p className="text-slate-500 mt-1">Videonun ana sahnesini oluşturacak görseli ve metni girin.</p>
                       </div>
-                      <Button
-                        onClick={addRoom}
-                        className="bg-gradient-to-r from-violet-600 to-blue-500 text-white rounded-full gap-2 shadow-lg shadow-violet-500/25"
-                        data-testid="add-room-btn"
-                      >
-                        <Plus className="w-4 h-4" />
-                        Oda Ekle
-                      </Button>
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <Button
+                            className="bg-gradient-to-r from-violet-600 to-blue-500 text-white rounded-full gap-2 shadow-lg shadow-violet-500/25"
+                            data-testid="add-room-btn"
+                          >
+                            <Plus className="w-4 h-4" />
+                            Oda Ekle
+                          </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end" className="w-56 rounded-xl p-2">
+                          {roomTypes.map((roomType) => (
+                            <DropdownMenuItem 
+                              key={roomType.id}
+                              onClick={() => addRoomWithType(roomType)}
+                              className="flex items-center justify-between py-3 px-4 rounded-lg cursor-pointer"
+                              data-testid={`add-room-${roomType.id}`}
+                            >
+                              <span className="font-medium">{roomType.name}</span>
+                              <ChevronRight className="w-4 h-4 text-slate-400" />
+                            </DropdownMenuItem>
+                          ))}
+                        </DropdownMenuContent>
+                      </DropdownMenu>
                     </div>
 
                     {/* Video Title */}
