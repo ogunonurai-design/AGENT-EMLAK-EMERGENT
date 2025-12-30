@@ -334,22 +334,43 @@ export default function Characters() {
               <Input
                 value={formData.name}
                 onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
-                placeholder="Örn: Ahmet Bey"
+                placeholder="Örn: Ahmet Yılmaz"
                 className="border-slate-200 rounded-xl"
                 data-testid="character-name-input"
               />
             </div>
 
-            {/* Role */}
+            {/* Language */}
             <div>
-              <Label className="text-slate-500 text-xs uppercase tracking-wider mb-2 block">ROL / ÜNVAN</Label>
-              <Input
-                value={formData.role}
-                onChange={(e) => setFormData(prev => ({ ...prev, role: e.target.value }))}
-                placeholder="Örn: Kıdemli Danışman"
-                className="border-slate-200 rounded-xl"
-                data-testid="character-role-input"
+              <Label className="text-slate-500 text-xs uppercase tracking-wider mb-2 block">DİL</Label>
+              <Select
+                value={formData.language}
+                onValueChange={(value) => setFormData(prev => ({ ...prev, language: value }))}
+              >
+                <SelectTrigger className="border-slate-200 rounded-xl" data-testid="character-language-select">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {LANGUAGES.map((lang) => (
+                    <SelectItem key={lang.id} value={lang.name}>
+                      {lang.name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+
+            {/* Bio */}
+            <div>
+              <Label className="text-slate-500 text-xs uppercase tracking-wider mb-2 block">BİYOGRAFİ</Label>
+              <Textarea
+                value={formData.bio}
+                onChange={(e) => setFormData(prev => ({ ...prev, bio: e.target.value }))}
+                placeholder="Örn: 35 yaş, güler yüzlü ve samimi. Detaylara önem veren..."
+                className="border-slate-200 rounded-xl min-h-[80px] resize-none"
+                data-testid="character-bio-input"
               />
+              <p className="text-xs text-slate-400 mt-1">Yaş, karakter özellikleri ve sunum tarzını kısaca belirtin.</p>
             </div>
           </div>
 
