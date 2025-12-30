@@ -288,12 +288,12 @@ export default function CreateVideo() {
                     </div>
 
                     {/* Video Title */}
-                    <div className="mb-8">
+                    <div className="mb-6 md:mb-8">
                       <Label className="text-slate-500 text-xs uppercase tracking-wider mb-2 block">PROJE BAŞLIĞI</Label>
                       <Input
                         value={videoTitle}
                         onChange={(e) => setVideoTitle(e.target.value)}
-                        className="border-slate-200 rounded-xl h-12 text-lg"
+                        className="border-slate-200 rounded-xl h-11 md:h-12 text-base md:text-lg"
                         data-testid="video-title-input"
                       />
                     </div>
