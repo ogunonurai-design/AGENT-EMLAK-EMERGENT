@@ -56,6 +56,8 @@ export default function Characters() {
   const [loading, setLoading] = useState(true);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
+  const [detailDialogOpen, setDetailDialogOpen] = useState(false);
+  const [selectedCharacter, setSelectedCharacter] = useState(null);
   const [editingCharacter, setEditingCharacter] = useState(null);
   const [characterToDelete, setCharacterToDelete] = useState(null);
   const [submitting, setSubmitting] = useState(false);
