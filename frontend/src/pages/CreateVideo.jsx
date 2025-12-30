@@ -194,24 +194,24 @@ export default function CreateVideo() {
 
   return (
     <div className="min-h-screen animated-gradient-bg" data-testid="create-video-page">
-      <div className="p-8 md:p-12">
+      <div className="p-4 md:p-8 lg:p-12">
         {/* Header */}
-        <div className="flex items-center justify-between mb-8">
+        <div className="flex items-center justify-between mb-6 md:mb-8">
           <Link to="/dashboard" className="flex items-center gap-2 text-slate-600 hover:text-slate-900 transition-colors">
             <ChevronLeft className="w-5 h-5" />
-            <span>Geri</span>
+            <span className="hidden sm:inline">Geri</span>
           </Link>
           <span className="text-sm text-slate-500 font-medium">ADIM {currentStep} / 3</span>
         </div>
 
         {/* Step Indicator */}
-        <div className="flex items-center justify-center mb-12 relative" data-testid="step-indicator">
+        <div className="flex items-center justify-center mb-8 md:mb-12 relative" data-testid="step-indicator">
           {/* Progress line background */}
-          <div className="absolute top-5 left-1/4 right-1/4 h-1 bg-slate-200 rounded-full -z-10" />
+          <div className="absolute top-5 left-[15%] right-[15%] md:left-1/4 md:right-1/4 h-1 bg-slate-200 rounded-full -z-10" />
           {/* Progress line active */}
           <div 
-            className="absolute top-5 left-1/4 h-1 bg-gradient-to-r from-violet-600 to-blue-500 rounded-full -z-10 transition-all duration-500"
-            style={{ width: `${((currentStep - 1) / 2) * 50}%` }}
+            className="absolute top-5 left-[15%] md:left-1/4 h-1 bg-gradient-to-r from-violet-600 to-blue-500 rounded-full -z-10 transition-all duration-500"
+            style={{ width: `${((currentStep - 1) / 2) * 70}%` }}
           />
           
           <div className="flex items-center justify-between w-full max-w-2xl">
