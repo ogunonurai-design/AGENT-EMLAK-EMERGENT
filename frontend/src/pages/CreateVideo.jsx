@@ -465,13 +465,13 @@ export default function CreateVideo() {
                               className="w-full h-full object-cover"
                             />
                           </div>
-                          <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent p-6">
-                            <h3 className="text-white font-semibold text-lg">{character.name}</h3>
-                            <p className="text-white/70 text-sm">{character.role}</p>
+                          <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent p-3 md:p-6">
+                            <h3 className="text-white font-semibold text-sm md:text-lg">{character.name}</h3>
+                            <p className="text-white/70 text-xs md:text-sm">{character.role}</p>
                           </div>
                           {selectedCharacter === character.id && (
-                            <div className="absolute top-4 right-4 w-10 h-10 bg-gradient-to-br from-violet-600 to-blue-500 rounded-full flex items-center justify-center shadow-lg">
-                              <Check className="w-5 h-5 text-white" />
+                            <div className="absolute top-2 right-2 md:top-4 md:right-4 w-8 h-8 md:w-10 md:h-10 bg-gradient-to-br from-violet-600 to-blue-500 rounded-full flex items-center justify-center shadow-lg">
+                              <Check className="w-4 h-4 md:w-5 md:h-5 text-white" />
                             </div>
                           )}
                         </motion.div>
