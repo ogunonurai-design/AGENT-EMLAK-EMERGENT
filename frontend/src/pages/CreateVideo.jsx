@@ -418,7 +418,8 @@ export default function CreateVideo() {
                             </div>
                           </div>
                         </motion.div>
-                      ))}
+                        ))
+                      )}
                     </div>
                   </CardContent>
                 </Card>
