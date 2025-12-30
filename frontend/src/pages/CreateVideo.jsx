@@ -503,19 +503,19 @@ export default function CreateVideo() {
                     </div>
 
                     {/* Example Video Preview - Mobile Mockup */}
-                    <div className="mb-8">
+                    <div className="mb-6 md:mb-8">
                       <div className="flex items-center gap-2 mb-4">
                         <div className="w-2 h-2 rounded-full bg-violet-500" />
-                        <h3 className="font-semibold text-slate-900">Videonuz bu şekilde gözükecektir</h3>
+                        <h3 className="font-semibold text-slate-900 text-sm md:text-base">Videonuz bu şekilde gözükecektir</h3>
                       </div>
                       
                       {/* Mobile Phone Mockup */}
                       <div className="flex justify-center">
                         <div className="relative">
                           {/* Phone Frame */}
-                          <div className="relative w-[280px] h-[580px] bg-slate-900 rounded-[3rem] p-3 shadow-2xl">
+                          <div className="relative w-[220px] h-[460px] md:w-[280px] md:h-[580px] bg-slate-900 rounded-[2rem] md:rounded-[3rem] p-2 md:p-3 shadow-2xl">
                             {/* Phone Notch */}
-                            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-7 bg-slate-900 rounded-b-2xl z-20" />
+                            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-24 md:w-32 h-5 md:h-7 bg-slate-900 rounded-b-xl md:rounded-b-2xl z-20" />
                             
                             {/* Phone Screen */}
                             <div className="relative w-full h-full bg-white rounded-[2.2rem] overflow-hidden">
