@@ -124,7 +124,7 @@ export default function Characters() {
   };
 
   const handleSubmit = async () => {
-    if (!formData.name || !formData.role || !formData.image_url) {
+    if (!formData.name || !formData.language || !formData.bio || !formData.image_url) {
       toast.error("Lütfen tüm alanları doldurun");
       return;
     }
