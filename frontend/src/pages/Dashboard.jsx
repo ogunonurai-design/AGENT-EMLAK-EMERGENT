@@ -177,14 +177,14 @@ export default function Dashboard() {
 
         {recentVideos.length === 0 ? (
           <Card className="border-slate-100 border-dashed bg-slate-50/50" data-testid="empty-videos">
-            <CardContent className="py-16 text-center">
-              <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-violet-100 to-blue-100 flex items-center justify-center mx-auto mb-6">
-                <Video className="w-10 h-10 text-violet-500" />
+            <CardContent className="py-12 md:py-16 text-center">
+              <div className="w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-gradient-to-br from-violet-100 to-blue-100 flex items-center justify-center mx-auto mb-4 md:mb-6">
+                <Video className="w-8 h-8 md:w-10 md:h-10 text-violet-500" />
               </div>
-              <h3 className="text-xl font-semibold text-slate-900 mb-2 font-manrope">Henüz video yok</h3>
-              <p className="text-slate-500 mb-6">İlk videonuzu oluşturmak için hemen başlayın.</p>
+              <h3 className="text-lg md:text-xl font-semibold text-slate-900 mb-2 font-manrope">Henüz video yok</h3>
+              <p className="text-slate-500 mb-6 text-sm md:text-base">İlk videonuzu oluşturmak için hemen başlayın.</p>
               <Link to="/create-video">
-                <Button className="bg-gradient-to-r from-violet-600 to-blue-500 text-white gap-2 rounded-full px-8 shadow-lg shadow-violet-500/25">
+                <Button className="bg-gradient-to-r from-violet-600 to-blue-500 text-white gap-2 rounded-full px-6 md:px-8 shadow-lg shadow-violet-500/25">
                   <Sparkles className="w-4 h-4" />
                   Video Oluştur
                 </Button>
