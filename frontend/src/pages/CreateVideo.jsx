@@ -3,7 +3,8 @@ import { useNavigate, Link } from "react-router-dom";
 import { 
   Check, ChevronRight, ChevronLeft, Upload, Plus, Trash2, 
   Sofa, CookingPot, Bed, Bath, Sun, Baby, Monitor, Car,
-  Type, Palette, Loader2, Sparkles, HelpCircle, LayoutGrid
+  Type, Palette, Loader2, Sparkles, HelpCircle, LayoutGrid,
+  Play, Heart, MessageCircle, Send, Bookmark, MoreVertical
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
