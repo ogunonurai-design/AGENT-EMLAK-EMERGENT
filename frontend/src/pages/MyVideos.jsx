@@ -113,24 +113,24 @@ export default function MyVideos() {
   }
 
   return (
-    <div className="p-8 md:p-12" data-testid="my-videos-page">
+    <div className="p-4 md:p-8 lg:p-12" data-testid="my-videos-page">
       {/* Header */}
       <motion.div 
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-10"
+        className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8 md:mb-10"
       >
         <div>
-          <h1 className="text-3xl font-bold text-slate-900 font-manrope tracking-tight">
+          <h1 className="text-2xl md:text-3xl font-bold text-slate-900 font-manrope tracking-tight">
             Videolarım
           </h1>
-          <p className="text-slate-500 mt-1">
+          <p className="text-slate-500 mt-1 text-sm md:text-base">
             Oluşturduğunuz tüm emlak videoları burada
           </p>
         </div>
         <Link to="/create-video">
           <Button 
-            className="bg-gradient-to-r from-violet-600 to-blue-500 text-white shadow-lg shadow-violet-500/25 font-semibold gap-2 rounded-full px-8"
+            className="w-full sm:w-auto bg-gradient-to-r from-violet-600 to-blue-500 text-white shadow-lg shadow-violet-500/25 font-semibold gap-2 rounded-full px-6 md:px-8"
             data-testid="create-new-video-btn"
           >
             <Plus className="w-5 h-5" />
