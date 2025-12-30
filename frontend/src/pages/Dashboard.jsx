@@ -150,11 +150,11 @@ export default function Dashboard() {
               key={item.step} 
               className="border-slate-100 bg-white/70 backdrop-blur-sm hover:shadow-xl hover:shadow-violet-500/5 transition-all duration-300 hover:-translate-y-1 overflow-hidden group"
             >
-              <CardContent className="p-8">
-                <div className={`w-14 h-14 rounded-2xl bg-${item.color}-100 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
-                  <span className="text-2xl">{item.icon}</span>
+              <CardContent className="p-6 md:p-8">
+                <div className={`w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-${item.color}-100 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
+                  <span className="text-xl md:text-2xl">{item.icon}</span>
                 </div>
-                <h3 className="text-lg font-semibold text-slate-900 mb-2 font-manrope">{item.title}</h3>
+                <h3 className="text-base md:text-lg font-semibold text-slate-900 mb-2 font-manrope">{item.title}</h3>
                 <p className="text-slate-500 text-sm leading-relaxed">{item.desc}</p>
               </CardContent>
             </Card>
