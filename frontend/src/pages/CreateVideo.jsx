@@ -254,12 +254,12 @@ export default function CreateVideo() {
                 transition={{ duration: 0.3 }}
                 data-testid="step-1-content"
               >
-                <Card className="glass-card border-white/40 shadow-2xl rounded-3xl overflow-hidden">
-                  <CardContent className="p-8">
-                    <div className="flex items-center justify-between mb-8">
+                <Card className="glass-card border-white/40 shadow-2xl rounded-2xl md:rounded-3xl overflow-hidden">
+                  <CardContent className="p-4 md:p-8">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 md:mb-8">
                       <div>
-                        <h2 className="text-2xl font-bold text-slate-900 font-manrope">Oda & İçerik Bilgileri</h2>
-                        <p className="text-slate-500 mt-1">Videonun ana sahnesini oluşturacak görseli ve metni girin.</p>
+                        <h2 className="text-xl md:text-2xl font-bold text-slate-900 font-manrope">Oda & İçerik Bilgileri</h2>
+                        <p className="text-slate-500 mt-1 text-sm md:text-base">Videonun ana sahnesini oluşturacak görseli ve metni girin.</p>
                       </div>
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
