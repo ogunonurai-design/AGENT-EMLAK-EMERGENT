@@ -1,9 +1,11 @@
 import { useEffect, useState, useRef } from "react";
-import { Plus, Trash2, Loader2, Pencil, X, Upload, User } from "lucide-react";
+import { Plus, Trash2, Loader2, Pencil, Upload, User, Globe } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import {
   Dialog,
   DialogContent,
@@ -26,6 +28,15 @@ import { motion } from "framer-motion";
 import axios from "axios";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
+
+const LANGUAGES = [
+  { id: "tr", name: "Türkçe" },
+  { id: "en", name: "İngilizce" },
+  { id: "de", name: "Almanca" },
+  { id: "fr", name: "Fransızca" },
+  { id: "ar", name: "Arapça" },
+  { id: "ru", name: "Rusça" },
+];
 
 const container = {
   hidden: { opacity: 0 },
