@@ -411,7 +411,7 @@ export default function CreateVideo() {
                                   <button
                                     key={tag}
                                     onClick={() => addQuickTag(room.id, tag)}
-                                    className="px-3 py-1 rounded-full text-sm font-medium bg-slate-100 text-slate-600 hover:bg-violet-100 hover:text-violet-700 transition-colors"
+                                    className="px-3 py-1 rounded-full text-xs md:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-violet-100 hover:text-violet-700 transition-colors"
                                   >
                                     {tag}
                                   </button>
