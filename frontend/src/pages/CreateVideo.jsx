@@ -500,6 +500,46 @@ export default function CreateVideo() {
                       <p className="text-slate-500 mt-2">Seçimlerinizi gözden geçirin ve video üretimini başlatın</p>
                     </div>
 
+                    {/* Example Video Preview */}
+                    <div className="mb-8">
+                      <div className="flex items-center gap-2 mb-4">
+                        <div className="w-2 h-2 rounded-full bg-violet-500" />
+                        <h3 className="font-semibold text-slate-900">Videonuz bu şekilde gözükecektir</h3>
+                      </div>
+                      <div className="relative rounded-2xl overflow-hidden bg-slate-900 aspect-video shadow-2xl">
+                        <video
+                          className="w-full h-full object-cover"
+                          controls
+                          poster="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1280&h=720&fit=crop"
+                        >
+                          <source src="https://cdn.coverr.co/videos/coverr-modern-living-room-interior-4k-1579/1080p.mp4" type="video/mp4" />
+                          Tarayıcınız video etiketini desteklemiyor.
+                        </video>
+                        {/* Video Overlay Info */}
+                        <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-6 pointer-events-none">
+                          <div className="flex items-end justify-between">
+                            <div>
+                              <p className="text-white/70 text-sm mb-1">Örnek Video</p>
+                              <p className="text-white font-semibold text-lg">{videoTitle}</p>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <img 
+                                src={characters.find(c => c.id === selectedCharacter)?.image_url} 
+                                alt="Karakter"
+                                className="w-10 h-10 rounded-full border-2 border-white/30 object-cover"
+                              />
+                              <span className="text-white/90 text-sm font-medium">
+                                {characters.find(c => c.id === selectedCharacter)?.name}
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <p className="text-center text-slate-400 text-sm mt-3">
+                        * Bu örnek bir video önizlemesidir. Gerçek videonuz seçtiğiniz görseller ve metinlerle oluşturulacaktır.
+                      </p>
+                    </div>
+
                     {/* Summary */}
                     <div className="bg-slate-50 rounded-2xl p-6 mb-8">
                       <h3 className="font-semibold text-slate-900 mb-4">Özet</h3>
@@ -522,14 +562,20 @@ export default function CreateVideo() {
                     </div>
 
                     {/* Room Previews */}
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-                      {rooms.map((room) => (
-                        <div key={room.id} className="aspect-video rounded-xl overflow-hidden bg-slate-100">
-                          {room.image_preview && (
-                            <img src={room.image_preview} alt={room.room_name} className="w-full h-full object-cover" />
-                          )}
-                        </div>
-                      ))}
+                    <div className="mb-8">
+                      <h3 className="font-semibold text-slate-900 mb-4">Seçilen Odalar</h3>
+                      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        {rooms.map((room) => (
+                          <div key={room.id} className="relative aspect-video rounded-xl overflow-hidden bg-slate-100 group">
+                            {room.image_preview && (
+                              <img src={room.image_preview} alt={room.room_name} className="w-full h-full object-cover" />
+                            )}
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-3">
+                              <span className="text-white text-sm font-medium">{room.room_name}</span>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
                     </div>
 
                     {/* Generate Button */}
