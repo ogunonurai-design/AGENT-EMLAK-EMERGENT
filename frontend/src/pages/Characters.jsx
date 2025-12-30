@@ -90,13 +90,14 @@ export default function Characters() {
       setEditingCharacter(character);
       setFormData({
         name: character.name,
-        role: character.role,
+        language: character.language,
+        bio: character.bio,
         image_url: character.image_url
       });
       setImagePreview(character.image_url);
     } else {
       setEditingCharacter(null);
-      setFormData({ name: "", role: "", image_url: "" });
+      setFormData({ name: "", language: "Türkçe", bio: "", image_url: "" });
       setImagePreview(null);
     }
     setDialogOpen(true);
@@ -105,7 +106,7 @@ export default function Characters() {
   const handleCloseDialog = () => {
     setDialogOpen(false);
     setEditingCharacter(null);
-    setFormData({ name: "", role: "", image_url: "" });
+    setFormData({ name: "", language: "Türkçe", bio: "", image_url: "" });
     setImagePreview(null);
   };
 
