@@ -2,6 +2,7 @@ import "@/App.css";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { Toaster } from "@/components/ui/sonner";
 import SidebarLayout from "@/components/layout/SidebarLayout";
+import HomePage from "@/pages/HomePage";
 import Dashboard from "@/pages/Dashboard";
 import CreateVideo from "@/pages/CreateVideo";
 import MyVideos from "@/pages/MyVideos";
@@ -12,8 +13,8 @@ function App() {
     <div className="App">
       <BrowserRouter>
         <Routes>
+          <Route path="/" element={<HomePage />} />
           <Route element={<SidebarLayout />}>
-            <Route path="/" element={<Navigate to="/dashboard" replace />} />
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/create-video" element={<CreateVideo />} />
             <Route path="/my-videos" element={<MyVideos />} />
