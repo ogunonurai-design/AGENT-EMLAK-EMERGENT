@@ -1,0 +1,486 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
+import { 
+  Play, Sparkles, ArrowRight, Check, Home, Video, 
+  Users, Zap, Globe, Clock, ChevronRight, Star,
+  Building, TrendingUp, Shield
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+
+const FEATURES = [
+  {
+    icon: Video,
+    title: "Yapay Zeka Video Üretimi",
+    description: "Fotoğraflarınızı saniyeler içinde profesyonel tanıtım videolarına dönüştürün."
+  },
+  {
+    icon: Users,
+    title: "Gerçekçi Asistanlar",
+    description: "Farklı dil ve karakterlerde yapay zeka sunucular ile videolarınızı kişiselleştirin."
+  },
+  {
+    icon: Globe,
+    title: "Çoklu Dil Desteği",
+    description: "Türkçe, İngilizce, Almanca ve daha fazla dilde video oluşturun."
+  },
+  {
+    icon: Zap,
+    title: "Hızlı Üretim",
+    description: "Dakikalar içinde profesyonel kalitede emlak videoları elde edin."
+  },
+  {
+    icon: Building,
+    title: "Oda Bazlı Anlatım",
+    description: "Her oda için özel senaryo ve görsel ile detaylı tanıtım yapın."
+  },
+  {
+    icon: TrendingUp,
+    title: "Satışları Artırın",
+    description: "Video içeriklerle %80'e kadar daha fazla etkileşim ve hızlı satış."
+  }
+];
+
+const PRICING = [
+  {
+    name: "Başlangıç",
+    price: "499",
+    period: "/ay",
+    description: "Bireysel emlak danışmanları için",
+    features: [
+      "Ayda 10 video",
+      "3 karakter seçeneği",
+      "HD kalite",
+      "Türkçe dil desteği",
+      "E-posta desteği"
+    ],
+    popular: false
+  },
+  {
+    name: "Profesyonel",
+    price: "999",
+    period: "/ay",
+    description: "Büyüyen emlak ofisleri için",
+    features: [
+      "Ayda 50 video",
+      "Tüm karakterler",
+      "Full HD kalite",
+      "5 dil desteği",
+      "Öncelikli destek",
+      "Özel watermark"
+    ],
+    popular: true
+  },
+  {
+    name: "Kurumsal",
+    price: "2499",
+    period: "/ay",
+    description: "Büyük emlak şirketleri için",
+    features: [
+      "Sınırsız video",
+      "Özel karakter oluşturma",
+      "4K kalite",
+      "Tüm diller",
+      "7/24 destek",
+      "API erişimi",
+      "Beyaz etiket"
+    ],
+    popular: false
+  }
+];
+
+const STEPS = [
+  {
+    step: "01",
+    title: "Fotoğraf Yükle",
+    description: "Emlak fotoğraflarınızı sisteme yükleyin. Salon, mutfak, yatak odası - her alanı ayrı ayrı ekleyin."
+  },
+  {
+    step: "02",
+    title: "Senaryo Yaz",
+    description: "Her oda için yapay zeka asistanının anlatacağı metni girin. Kısa ve etkileyici tutun."
+  },
+  {
+    step: "03",
+    title: "Karakter Seç",
+    description: "Videonuzu sunacak yapay zeka karakterini seçin. Dil ve üslup tercihinizi belirleyin."
+  },
+  {
+    step: "04",
+    title: "Video Al",
+    description: "Tek tıkla videonuzu oluşturun. Dakikalar içinde profesyonel tanıtım videonuz hazır."
+  }
+];
+
+export default function HomePage() {
+  const [isPlaying, setIsPlaying] = useState(false);
+
+  return (
+    <div className="min-h-screen bg-white">
+      {/* Navigation */}
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-xl border-b border-slate-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-16">
+            <div className="flex items-center gap-2">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-600 to-blue-500 flex items-center justify-center">
+                <Sparkles className="w-5 h-5 text-white" />
+              </div>
+              <span className="font-bold text-xl text-slate-900 font-manrope">Agent Emlak</span>
+            </div>
+            <div className="hidden md:flex items-center gap-8">
+              <a href="#nasil-calisir" className="text-slate-600 hover:text-slate-900 transition-colors">Nasıl Çalışır</a>
+              <a href="#ozellikler" className="text-slate-600 hover:text-slate-900 transition-colors">Özellikler</a>
+              <a href="#fiyatlar" className="text-slate-600 hover:text-slate-900 transition-colors">Fiyatlar</a>
+            </div>
+            <div className="flex items-center gap-3">
+              <Link to="/dashboard">
+                <Button variant="ghost" className="hidden sm:flex">Giriş Yap</Button>
+              </Link>
+              <Link to="/dashboard">
+                <Button className="bg-gradient-to-r from-violet-600 to-blue-500 text-white rounded-full px-6">
+                  Hemen Başla
+                </Button>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="pt-32 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-12">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="inline-flex items-center gap-2 bg-violet-100 text-violet-700 rounded-full px-4 py-2 text-sm font-medium mb-6"
+            >
+              <Sparkles className="w-4 h-4" />
+              Yapay Zeka Destekli Video Üretimi
+            </motion.div>
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.1 }}
+              className="text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-900 font-manrope leading-tight mb-6"
+            >
+              Emlak Fotoğraflarınızı
+              <br />
+              <span className="bg-gradient-to-r from-violet-600 to-blue-500 bg-clip-text text-transparent">
+                Profesyonel Videolara
+              </span>
+              <br />
+              Dönüştürün
+            </motion.h1>
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2 }}
+              className="text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto mb-8"
+            >
+              Yapay zeka asistanlarımız, emlak fotoğraflarınızı etkileyici tanıtım videolarına çevirir. 
+              Satışlarınızı hızlandırın, fark yaratın.
+            </motion.p>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3 }}
+              className="flex flex-col sm:flex-row items-center justify-center gap-4"
+            >
+              <Link to="/dashboard">
+                <Button className="bg-gradient-to-r from-violet-600 to-blue-500 text-white rounded-full px-8 py-6 text-lg font-semibold shadow-xl shadow-violet-500/25 hover:shadow-violet-500/40 transition-all">
+                  Ücretsiz Deneyin
+                  <ArrowRight className="w-5 h-5 ml-2" />
+                </Button>
+              </Link>
+              <a href="#nasil-calisir">
+                <Button variant="outline" className="rounded-full px-8 py-6 text-lg">
+                  Nasıl Çalışır?
+                </Button>
+              </a>
+            </motion.div>
+          </div>
+
+          {/* Before/After Showcase */}
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4 }}
+            className="relative max-w-5xl mx-auto"
+          >
+            <div className="grid md:grid-cols-2 gap-6 items-center">
+              {/* Before - Photo */}
+              <div className="relative">
+                <div className="absolute -top-3 left-4 bg-slate-900 text-white text-sm font-medium px-4 py-1 rounded-full z-10">
+                  ÖNCE
+                </div>
+                <div className="aspect-video rounded-2xl overflow-hidden border-4 border-slate-200 shadow-xl bg-slate-100">
+                  <img 
+                    src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&h=450&fit=crop" 
+                    alt="Emlak fotoğrafı"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="absolute -bottom-2 -right-2 w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center border-4 border-white shadow-lg">
+                  <Home className="w-7 h-7 text-slate-400" />
+                </div>
+              </div>
+
+              {/* Arrow */}
+              <div className="hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
+                <div className="w-16 h-16 bg-gradient-to-r from-violet-600 to-blue-500 rounded-full flex items-center justify-center shadow-xl">
+                  <ChevronRight className="w-8 h-8 text-white" />
+                </div>
+              </div>
+
+              {/* After - Video */}
+              <div className="relative">
+                <div className="absolute -top-3 left-4 bg-gradient-to-r from-violet-600 to-blue-500 text-white text-sm font-medium px-4 py-1 rounded-full z-10">
+                  SONRA
+                </div>
+                <div 
+                  className="aspect-video rounded-2xl overflow-hidden border-4 border-violet-500 shadow-xl bg-slate-900 cursor-pointer group relative"
+                  onClick={() => setIsPlaying(!isPlaying)}
+                >
+                  {isPlaying ? (
+                    <video
+                      autoPlay
+                      loop
+                      className="w-full h-full object-cover"
+                    >
+                      <source src="https://customer-assets.emergentagent.com/job_a6205360-e67f-4706-871d-fdf8728fd96f/artifacts/nh10f7f5_video%201.mp4" type="video/mp4" />
+                    </video>
+                  ) : (
+                    <>
+                      <img 
+                        src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&h=450&fit=crop" 
+                        alt="Video önizleme"
+                        className="w-full h-full object-cover opacity-80"
+                      />
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <div className="w-20 h-20 bg-white rounded-full flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform">
+                          <Play className="w-8 h-8 text-violet-600 ml-1" />
+                        </div>
+                      </div>
+                    </>
+                  )}
+                </div>
+                <div className="absolute -bottom-2 -right-2 w-16 h-16 bg-gradient-to-r from-violet-600 to-blue-500 rounded-full flex items-center justify-center border-4 border-white shadow-lg">
+                  <Video className="w-7 h-7 text-white" />
+                </div>
+              </div>
+            </div>
+
+            {/* Decorative elements */}
+            <div className="absolute -z-10 top-0 right-0 w-72 h-72 bg-violet-200 rounded-full blur-3xl opacity-30" />
+            <div className="absolute -z-10 bottom-0 left-0 w-72 h-72 bg-blue-200 rounded-full blur-3xl opacity-30" />
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Logos/Trust Section */}
+      <section className="py-12 border-y border-slate-100 bg-slate-50/50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p className="text-center text-slate-500 text-sm mb-6">Türkiye'nin önde gelen emlak firmalarının tercihi</p>
+          <div className="flex items-center justify-center gap-12 opacity-50">
+            <div className="text-2xl font-bold text-slate-400">REMAX</div>
+            <div className="text-2xl font-bold text-slate-400">Century21</div>
+            <div className="text-2xl font-bold text-slate-400">Coldwell</div>
+            <div className="text-2xl font-bold text-slate-400 hidden sm:block">ERA</div>
+            <div className="text-2xl font-bold text-slate-400 hidden md:block">Keller Williams</div>
+          </div>
+        </div>
+      </section>
+
+      {/* How It Works */}
+      <section id="nasil-calisir" className="py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 font-manrope mb-4">
+              Nasıl Çalışır?
+            </h2>
+            <p className="text-lg text-slate-600 max-w-2xl mx-auto">
+              4 basit adımda profesyonel emlak videoları oluşturun
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {STEPS.map((item, index) => (
+              <motion.div
+                key={item.step}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1 }}
+                className="relative"
+              >
+                <div className="text-6xl font-bold text-violet-100 font-manrope mb-4">{item.step}</div>
+                <h3 className="text-xl font-semibold text-slate-900 mb-2">{item.title}</h3>
+                <p className="text-slate-600">{item.description}</p>
+                {index < STEPS.length - 1 && (
+                  <div className="hidden lg:block absolute top-8 right-0 w-full h-0.5 bg-gradient-to-r from-violet-200 to-transparent" />
+                )}
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Features */}
+      <section id="ozellikler" className="py-20 px-4 sm:px-6 lg:px-8 bg-slate-50">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 font-manrope mb-4">
+              Neden Agent Emlak?
+            </h2>
+            <p className="text-lg text-slate-600 max-w-2xl mx-auto">
+              Emlak sektörüne özel tasarlanmış yapay zeka video çözümü
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {FEATURES.map((feature, index) => (
+              <motion.div
+                key={feature.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1 }}
+              >
+                <Card className="h-full border-slate-200 hover:shadow-xl hover:border-violet-200 transition-all duration-300 hover:-translate-y-1">
+                  <CardContent className="p-6">
+                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-100 to-blue-100 flex items-center justify-center mb-4">
+                      <feature.icon className="w-6 h-6 text-violet-600" />
+                    </div>
+                    <h3 className="text-lg font-semibold text-slate-900 mb-2">{feature.title}</h3>
+                    <p className="text-slate-600">{feature.description}</p>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing */}
+      <section id="fiyatlar" className="py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 font-manrope mb-4">
+              Size Uygun Planı Seçin
+            </h2>
+            <p className="text-lg text-slate-600 max-w-2xl mx-auto">
+              Her ölçekte emlak işletmesi için uygun fiyat seçenekleri
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+            {PRICING.map((plan, index) => (
+              <motion.div
+                key={plan.name}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1 }}
+                className={`relative ${plan.popular ? 'md:-mt-4 md:mb-4' : ''}`}
+              >
+                {plan.popular && (
+                  <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-violet-600 to-blue-500 text-white text-sm font-medium px-4 py-1 rounded-full">
+                    En Popüler
+                  </div>
+                )}
+                <Card className={`h-full ${plan.popular ? 'border-violet-500 shadow-xl shadow-violet-500/10' : 'border-slate-200'}`}>
+                  <CardContent className="p-6">
+                    <h3 className="text-xl font-semibold text-slate-900 mb-2">{plan.name}</h3>
+                    <p className="text-slate-500 text-sm mb-4">{plan.description}</p>
+                    <div className="flex items-baseline gap-1 mb-6">
+                      <span className="text-4xl font-bold text-slate-900">₺{plan.price}</span>
+                      <span className="text-slate-500">{plan.period}</span>
+                    </div>
+                    <ul className="space-y-3 mb-6">
+                      {plan.features.map((feature) => (
+                        <li key={feature} className="flex items-center gap-2 text-slate-600">
+                          <Check className="w-5 h-5 text-violet-500 flex-shrink-0" />
+                          {feature}
+                        </li>
+                      ))}
+                    </ul>
+                    <Link to="/dashboard">
+                      <Button 
+                        className={`w-full rounded-full ${
+                          plan.popular 
+                            ? 'bg-gradient-to-r from-violet-600 to-blue-500 text-white' 
+                            : 'bg-slate-100 text-slate-900 hover:bg-slate-200'
+                        }`}
+                      >
+                        Hemen Başla
+                      </Button>
+                    </Link>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-4xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            className="relative rounded-3xl overflow-hidden"
+          >
+            <div className="absolute inset-0 bg-gradient-to-r from-violet-600 to-blue-500" />
+            <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48cGF0dGVybiBpZD0iYSIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBwYXR0ZXJuVHJhbnNmb3JtPSJyb3RhdGUoNDUpIj48cGF0aCBkPSJNLTEwIDMwaDYwdi0xaC02MHoiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wNSkiLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYSkiLz48L3N2Zz4=')] opacity-50" />
+            <div className="relative z-10 p-8 md:p-12 text-center">
+              <h2 className="text-3xl md:text-4xl font-bold text-white font-manrope mb-4">
+                Emlak Satışlarınızı Hızlandırın
+              </h2>
+              <p className="text-white/80 text-lg mb-8 max-w-2xl mx-auto">
+                Bugün Agent Emlak'a katılın ve yapay zeka destekli video içeriklerle rakiplerinizin önüne geçin.
+              </p>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <Link to="/dashboard">
+                  <Button className="bg-white text-violet-600 hover:bg-white/90 rounded-full px-8 py-6 text-lg font-semibold">
+                    Hemen Kayıt Ol
+                    <ArrowRight className="w-5 h-5 ml-2" />
+                  </Button>
+                </Link>
+              </div>
+              <p className="text-white/60 text-sm mt-6">
+                <Shield className="w-4 h-4 inline mr-1" />
+                Kredi kartı gerektirmez • İstediğiniz zaman iptal edin
+              </p>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-12 px-4 sm:px-6 lg:px-8 border-t border-slate-200 bg-slate-50">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="flex items-center gap-2">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-600 to-blue-500 flex items-center justify-center">
+                <Sparkles className="w-5 h-5 text-white" />
+              </div>
+              <span className="font-bold text-xl text-slate-900 font-manrope">Agent Emlak</span>
+            </div>
+            <div className="flex items-center gap-6 text-slate-500 text-sm">
+              <a href="#" className="hover:text-slate-900 transition-colors">Gizlilik</a>
+              <a href="#" className="hover:text-slate-900 transition-colors">Kullanım Şartları</a>
+              <a href="#" className="hover:text-slate-900 transition-colors">İletişim</a>
+            </div>
+            <p className="text-slate-500 text-sm">
+              © 2025 Agent Emlak. Tüm hakları saklıdır.
+            </p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
