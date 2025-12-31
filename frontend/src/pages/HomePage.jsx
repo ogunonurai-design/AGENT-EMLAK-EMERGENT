@@ -399,36 +399,111 @@ export default function HomePage() {
       </section>
 
       {/* How It Works */}
-      <section id="nasil-calisir" className="py-20 px-4 sm:px-6 lg:px-8">
+      <section id="nasil-calisir" className="py-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        {/* Background decorations */}
+        <div className="absolute inset-0 -z-10">
+          <div className="absolute top-20 left-10 w-72 h-72 bg-violet-200 rounded-full blur-3xl opacity-30" />
+          <div className="absolute bottom-20 right-10 w-96 h-96 bg-blue-200 rounded-full blur-3xl opacity-30" />
+        </div>
+
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 font-manrope mb-4">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="inline-flex items-center gap-2 bg-violet-100 text-violet-700 rounded-full px-4 py-2 text-sm font-medium mb-4"
+            >
+              <Zap className="w-4 h-4" />
+              Sadece 4 Adım
+            </motion.div>
+            <motion.h2 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-3xl sm:text-4xl font-bold text-slate-900 font-manrope mb-4"
+            >
               Nasıl Çalışır?
-            </h2>
-            <p className="text-lg text-slate-600 max-w-2xl mx-auto">
-              4 basit adımda profesyonel emlak videoları oluşturun
-            </p>
+            </motion.h2>
+            <motion.p 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-lg text-slate-600 max-w-2xl mx-auto"
+            >
+              Dakikalar içinde profesyonel emlak videoları oluşturun
+            </motion.p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-4">
             {STEPS.map((item, index) => (
               <motion.div
                 key={item.step}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="relative"
+                transition={{ delay: index * 0.15 }}
+                className="relative group"
               >
-                <div className="text-6xl font-bold text-violet-100 font-manrope mb-4">{item.step}</div>
-                <h3 className="text-xl font-semibold text-slate-900 mb-2">{item.title}</h3>
-                <p className="text-slate-600">{item.description}</p>
+                {/* Connector line */}
                 {index < STEPS.length - 1 && (
-                  <div className="hidden lg:block absolute top-8 right-0 w-full h-0.5 bg-gradient-to-r from-violet-200 to-transparent" />
+                  <div className="hidden lg:block absolute top-16 left-[60%] w-[80%] h-0.5">
+                    <div className="w-full h-full bg-gradient-to-r from-violet-300 to-blue-300 rounded-full" />
+                    <div className="absolute right-0 top-1/2 -translate-y-1/2 w-2 h-2 bg-blue-400 rounded-full" />
+                  </div>
                 )}
+                
+                <div className="relative bg-white rounded-3xl p-6 shadow-lg border border-slate-100 hover:shadow-2xl hover:border-violet-200 transition-all duration-300 hover:-translate-y-2 group-hover:bg-gradient-to-br group-hover:from-white group-hover:to-violet-50">
+                  {/* Step number badge */}
+                  <div className="absolute -top-4 left-6">
+                    <div className="w-10 h-10 bg-gradient-to-br from-violet-600 to-blue-500 rounded-xl flex items-center justify-center shadow-lg shadow-violet-500/30 group-hover:scale-110 transition-transform">
+                      <span className="text-white font-bold text-sm">{item.step}</span>
+                    </div>
+                  </div>
+
+                  {/* Icon */}
+                  <div className="mt-6 mb-4">
+                    <div className={`w-14 h-14 rounded-2xl flex items-center justify-center transition-all duration-300 ${
+                      index === 0 ? 'bg-violet-100 text-violet-600' :
+                      index === 1 ? 'bg-blue-100 text-blue-600' :
+                      index === 2 ? 'bg-emerald-100 text-emerald-600' :
+                      'bg-amber-100 text-amber-600'
+                    }`}>
+                      {index === 0 && <Upload className="w-7 h-7" />}
+                      {index === 1 && <Type className="w-7 h-7" />}
+                      {index === 2 && <Users className="w-7 h-7" />}
+                      {index === 3 && <Video className="w-7 h-7" />}
+                    </div>
+                  </div>
+
+                  <h3 className="text-xl font-bold text-slate-900 mb-2 font-manrope">{item.title}</h3>
+                  <p className="text-slate-600 text-sm leading-relaxed">{item.description}</p>
+
+                  {/* Hover effect arrow */}
+                  <div className="mt-4 flex items-center gap-2 text-violet-600 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <span className="text-sm font-medium">Detaylı bilgi</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </div>
+                </div>
               </motion.div>
             ))}
           </div>
+
+          {/* Bottom CTA */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="mt-16 text-center"
+          >
+            <Link to="/dashboard">
+              <Button className="bg-gradient-to-r from-violet-600 to-blue-500 text-white rounded-full px-8 py-6 text-lg font-semibold shadow-xl shadow-violet-500/25 hover:shadow-violet-500/40 transition-all gap-2">
+                <Sparkles className="w-5 h-5" />
+                Hemen Deneyin
+                <ArrowRight className="w-5 h-5" />
+              </Button>
+            </Link>
+          </motion.div>
         </div>
       </section>
 
