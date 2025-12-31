@@ -572,6 +572,244 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Comparison Section - Agent Emlak vs Real Life */}
+      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-slate-50 to-white overflow-hidden">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="inline-flex items-center gap-2 bg-gradient-to-r from-violet-100 to-blue-100 text-violet-700 rounded-full px-4 py-2 text-sm font-medium mb-4"
+            >
+              <TrendingUp className="w-4 h-4" />
+              Neden Değişmelisiniz?
+            </motion.div>
+            <motion.h2 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-3xl sm:text-4xl font-bold text-slate-900 font-manrope mb-4"
+            >
+              Agent Emlak vs Gerçek Hayat Çekimleri
+            </motion.h2>
+            <motion.p 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-lg text-slate-600 max-w-2xl mx-auto"
+            >
+              Geleneksel video çekimleri ile yapay zeka çözümümüzü karşılaştırın
+            </motion.p>
+          </div>
+
+          <div className="grid lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
+            {/* Agent Emlak - Left Side */}
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="relative"
+            >
+              <div className="absolute -top-4 left-6 z-10">
+                <div className="bg-gradient-to-r from-violet-600 to-blue-500 text-white px-6 py-2 rounded-full font-bold text-sm shadow-lg shadow-violet-500/30 flex items-center gap-2">
+                  <Sparkles className="w-4 h-4" />
+                  Agent Emlak
+                </div>
+              </div>
+              <div className="bg-gradient-to-br from-violet-50 to-blue-50 rounded-3xl p-8 pt-12 border-2 border-violet-200 shadow-xl hover:shadow-2xl transition-all duration-300">
+                <div className="space-y-5">
+                  {/* Hız */}
+                  <div className="flex items-start gap-4 group">
+                    <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-green-400 to-emerald-500 flex items-center justify-center shadow-lg shadow-green-500/30 flex-shrink-0 group-hover:scale-110 transition-transform">
+                      <Clock className="w-6 h-6 text-white" />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-slate-900 text-lg">Dakikalar İçinde</h4>
+                      <p className="text-slate-600 text-sm">Videonuz sadece 5-10 dakikada hazır</p>
+                    </div>
+                  </div>
+
+                  {/* Fiyat */}
+                  <div className="flex items-start gap-4 group">
+                    <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-green-400 to-emerald-500 flex items-center justify-center shadow-lg shadow-green-500/30 flex-shrink-0 group-hover:scale-110 transition-transform">
+                      <span className="text-white font-bold text-lg">₺</span>
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-slate-900 text-lg">Uygun Maliyet</h4>
+                      <p className="text-slate-600 text-sm">Video başına sadece ₺50-100</p>
+                    </div>
+                  </div>
+
+                  {/* Karakter Seçimi */}
+                  <div className="flex items-start gap-4 group">
+                    <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-green-400 to-emerald-500 flex items-center justify-center shadow-lg shadow-green-500/30 flex-shrink-0 group-hover:scale-110 transition-transform">
+                      <Users className="w-6 h-6 text-white" />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-slate-900 text-lg">Sınırsız Karakter</h4>
+                      <p className="text-slate-600 text-sm">Onlarca profesyonel karakter, istediğiniz zaman değiştirin</p>
+                    </div>
+                  </div>
+
+                  {/* Senaryo */}
+                  <div className="flex items-start gap-4 group">
+                    <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-green-400 to-emerald-500 flex items-center justify-center shadow-lg shadow-green-500/30 flex-shrink-0 group-hover:scale-110 transition-transform">
+                      <Type className="w-6 h-6 text-white" />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-slate-900 text-lg">Anında Düzenleme</h4>
+                      <p className="text-slate-600 text-sm">Metni yazın, anında video oluşturun</p>
+                    </div>
+                  </div>
+
+                  {/* Tekrar */}
+                  <div className="flex items-start gap-4 group">
+                    <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-green-400 to-emerald-500 flex items-center justify-center shadow-lg shadow-green-500/30 flex-shrink-0 group-hover:scale-110 transition-transform">
+                      <Zap className="w-6 h-6 text-white" />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-slate-900 text-lg">Sınırsız Revizyon</h4>
+                      <p className="text-slate-600 text-sm">Beğenmezseniz saniyeler içinde yeniden oluşturun</p>
+                    </div>
+                  </div>
+
+                  {/* Lokasyon */}
+                  <div className="flex items-start gap-4 group">
+                    <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-green-400 to-emerald-500 flex items-center justify-center shadow-lg shadow-green-500/30 flex-shrink-0 group-hover:scale-110 transition-transform">
+                      <Globe className="w-6 h-6 text-white" />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-slate-900 text-lg">Her Yerden Erişim</h4>
+                      <p className="text-slate-600 text-sm">Çekim ekibi yok, sadece fotoğraf yükleyin</p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Bottom Summary */}
+                <div className="mt-8 pt-6 border-t border-violet-200">
+                  <div className="flex items-center justify-center gap-2 text-violet-700 font-semibold">
+                    <Star className="w-5 h-5 fill-violet-500 text-violet-500" />
+                    <span>%90 Zaman ve Maliyet Tasarrufu</span>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Real Life - Right Side */}
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="relative"
+            >
+              <div className="absolute -top-4 left-6 z-10">
+                <div className="bg-slate-700 text-white px-6 py-2 rounded-full font-bold text-sm shadow-lg flex items-center gap-2">
+                  <Video className="w-4 h-4" />
+                  Gerçek Hayat Çekimi
+                </div>
+              </div>
+              <div className="bg-gradient-to-br from-slate-100 to-slate-200 rounded-3xl p-8 pt-12 border-2 border-slate-300 shadow-xl hover:shadow-2xl transition-all duration-300">
+                <div className="space-y-5">
+                  {/* Zaman */}
+                  <div className="flex items-start gap-4 group">
+                    <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-red-400 to-red-600 flex items-center justify-center shadow-lg shadow-red-500/30 flex-shrink-0 group-hover:scale-110 transition-transform">
+                      <Clock className="w-6 h-6 text-white" />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-slate-900 text-lg">Günler / Haftalar</h4>
+                      <p className="text-slate-500 text-sm">Çekim planlama, uygulama ve düzenleme</p>
+                    </div>
+                  </div>
+
+                  {/* Maliyet */}
+                  <div className="flex items-start gap-4 group">
+                    <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-red-400 to-red-600 flex items-center justify-center shadow-lg shadow-red-500/30 flex-shrink-0 group-hover:scale-110 transition-transform">
+                      <span className="text-white font-bold text-lg">₺</span>
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-slate-900 text-lg">Yüksek Maliyet</h4>
+                      <p className="text-slate-500 text-sm">Video başına ₺5.000 - ₺20.000+</p>
+                    </div>
+                  </div>
+
+                  {/* Model Seçimi */}
+                  <div className="flex items-start gap-4 group">
+                    <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-red-400 to-red-600 flex items-center justify-center shadow-lg shadow-red-500/30 flex-shrink-0 group-hover:scale-110 transition-transform">
+                      <Users className="w-6 h-6 text-white" />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-slate-900 text-lg">Model Bulma Zorluğu</h4>
+                      <p className="text-slate-500 text-sm">Casting, randevu koordinasyonu, ekstra ücret</p>
+                    </div>
+                  </div>
+
+                  {/* Senaryo */}
+                  <div className="flex items-start gap-4 group">
+                    <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-red-400 to-red-600 flex items-center justify-center shadow-lg shadow-red-500/30 flex-shrink-0 group-hover:scale-110 transition-transform">
+                      <Type className="w-6 h-6 text-white" />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-slate-900 text-lg">Senaryo Yazımı</h4>
+                      <p className="text-slate-500 text-sm">Profesyonel scriptwriter gerekli, provalar</p>
+                    </div>
+                  </div>
+
+                  {/* Revizyon */}
+                  <div className="flex items-start gap-4 group">
+                    <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-red-400 to-red-600 flex items-center justify-center shadow-lg shadow-red-500/30 flex-shrink-0 group-hover:scale-110 transition-transform">
+                      <Zap className="w-6 h-6 text-white" />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-slate-900 text-lg">Pahalı Revizyonlar</h4>
+                      <p className="text-slate-500 text-sm">Her değişiklik için yeniden çekim ve ödeme</p>
+                    </div>
+                  </div>
+
+                  {/* Ekipman */}
+                  <div className="flex items-start gap-4 group">
+                    <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-red-400 to-red-600 flex items-center justify-center shadow-lg shadow-red-500/30 flex-shrink-0 group-hover:scale-110 transition-transform">
+                      <Building className="w-6 h-6 text-white" />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-slate-900 text-lg">Çekim Ekibi Gerekli</h4>
+                      <p className="text-slate-500 text-sm">Kameraman, ışıkçı, ses teknisyeni...</p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Bottom Summary */}
+                <div className="mt-8 pt-6 border-t border-slate-300">
+                  <div className="flex items-center justify-center gap-2 text-slate-500 font-semibold">
+                    <X className="w-5 h-5 text-red-500" />
+                    <span>Karmaşık ve Maliyetli Süreç</span>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* CTA */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="mt-16 text-center"
+          >
+            <p className="text-slate-600 mb-6 text-lg">
+              Artık <span className="font-semibold text-slate-900">binlerce lira</span> harcamanıza gerek yok!
+            </p>
+            <Link to="/dashboard">
+              <Button className="bg-gradient-to-r from-violet-600 to-blue-500 text-white rounded-full px-8 py-6 text-lg font-semibold shadow-xl shadow-violet-500/25 hover:shadow-violet-500/40 transition-all gap-2">
+                <Sparkles className="w-5 h-5" />
+                Agent Emlak'ı Deneyin
+                <ArrowRight className="w-5 h-5" />
+              </Button>
+            </Link>
+          </motion.div>
+        </div>
+      </section>
+
       {/* Features */}
       <section id="ozellikler" className="py-20 px-4 sm:px-6 lg:px-8 bg-slate-50">
         <div className="max-w-7xl mx-auto">
