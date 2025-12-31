@@ -257,7 +257,6 @@ export default function HomePage() {
             </div>
             <div className="hidden md:flex items-center gap-8">
               <a href="#nasil-calisir" className="text-slate-600 hover:text-slate-900 transition-colors">Nasıl Çalışır</a>
-              <a href="#ozellikler" className="text-slate-600 hover:text-slate-900 transition-colors">Özellikler</a>
               <a href="#fiyatlar" className="text-slate-600 hover:text-slate-900 transition-colors">Fiyatlar</a>
             </div>
             <div className="flex items-center gap-3">
