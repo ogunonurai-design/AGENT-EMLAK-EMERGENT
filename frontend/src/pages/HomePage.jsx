@@ -10,39 +10,6 @@ import {
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 
-const FEATURES = [
-  {
-    icon: Video,
-    title: "Yapay Zeka Video Üretimi",
-    description: "Fotoğraflarınızı saniyeler içinde profesyonel tanıtım videolarına dönüştürün."
-  },
-  {
-    icon: Users,
-    title: "Gerçekçi Asistanlar",
-    description: "Farklı dil ve karakterlerde yapay zeka sunucular ile videolarınızı kişiselleştirin."
-  },
-  {
-    icon: Globe,
-    title: "Çoklu Dil Desteği",
-    description: "Türkçe, İngilizce, Almanca ve daha fazla dilde video oluşturun."
-  },
-  {
-    icon: Zap,
-    title: "Hızlı Üretim",
-    description: "Dakikalar içinde profesyonel kalitede emlak videoları elde edin."
-  },
-  {
-    icon: Building,
-    title: "Oda Bazlı Anlatım",
-    description: "Her oda için özel senaryo ve görsel ile detaylı tanıtım yapın."
-  },
-  {
-    icon: TrendingUp,
-    title: "Satışları Artırın",
-    description: "Video içeriklerle %80'e kadar daha fazla etkileşim ve hızlı satış."
-  }
-];
-
 const PRICING = [
   {
     name: "Başlangıç",
