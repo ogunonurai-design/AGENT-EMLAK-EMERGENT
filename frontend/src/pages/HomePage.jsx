@@ -566,6 +566,192 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Registration Section */}
+      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-indigo-950 via-violet-900 to-indigo-900 overflow-hidden relative">
+        {/* Background decorations */}
+        <div className="absolute inset-0 -z-10 overflow-hidden">
+          <div className="absolute top-0 right-0 w-96 h-96 bg-violet-600/20 rounded-full blur-3xl" />
+          <div className="absolute bottom-0 left-0 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl" />
+        </div>
+
+        <div className="max-w-7xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            {/* Left Side - Text Content */}
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="text-white"
+            >
+              <div className="inline-flex items-center gap-2 bg-emerald-500/20 text-emerald-400 rounded-full px-4 py-2 text-sm font-medium mb-6 border border-emerald-500/30">
+                <Check className="w-4 h-4" />
+                Ücretsiz Deneme İmkanı
+              </div>
+              
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-manrope mb-6 leading-tight">
+                Video çekmek ile<br />
+                kim uğraşacak? <span className="text-4xl">🤔</span>
+              </h2>
+              
+              <p className="text-lg text-white/70 mb-8 leading-relaxed">
+                Siz sadece satışa odaklanın. Fotoğraflarınızı yükleyin, yapay zekamız size ödüllü bir prodüksiyon kalitesinde videonuzu hazırlasın.
+              </p>
+
+              <div className="space-y-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-6 h-6 rounded-full bg-emerald-500 flex items-center justify-center flex-shrink-0">
+                    <Check className="w-4 h-4 text-white" />
+                  </div>
+                  <span className="text-white/90">Kredi kartı gerekmez</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="w-6 h-6 rounded-full bg-emerald-500 flex items-center justify-center flex-shrink-0">
+                    <Check className="w-4 h-4 text-white" />
+                  </div>
+                  <span className="text-white/90">İlk deneyen siz olun</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="w-6 h-6 rounded-full bg-emerald-500 flex items-center justify-center flex-shrink-0">
+                    <Check className="w-4 h-4 text-white" />
+                  </div>
+                  <span className="text-white/90">1 Revize hakkı hediye</span>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Right Side - Phone Mockup with Form */}
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="flex justify-center lg:justify-end"
+            >
+              {/* Phone Mockup */}
+              <div className="relative">
+                <div className="bg-white rounded-[2.5rem] p-2 shadow-2xl shadow-black/30 max-w-sm">
+                  {/* Phone Notch */}
+                  <div className="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-6 bg-white rounded-b-2xl z-10" />
+                  
+                  {/* Form Container */}
+                  <div className="bg-white rounded-[2rem] px-6 py-8 pt-10">
+                    <h3 className="text-2xl font-bold text-slate-900 text-center mb-6 font-manrope">
+                      Hemen Başlayın
+                    </h3>
+
+                    <form className="space-y-4">
+                      {/* Name Fields */}
+                      <div className="grid grid-cols-2 gap-3">
+                        <div>
+                          <label className="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1 block">Ad</label>
+                          <div className="relative">
+                            <input 
+                              type="text" 
+                              placeholder="Adınız"
+                              className="w-full px-4 py-3 rounded-xl border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 transition-all text-sm"
+                            />
+                          </div>
+                        </div>
+                        <div>
+                          <label className="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1 block">Soyad</label>
+                          <div className="relative">
+                            <input 
+                              type="text" 
+                              placeholder="Soyadınız"
+                              className="w-full px-4 py-3 rounded-xl border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 transition-all text-sm"
+                            />
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Email */}
+                      <div>
+                        <label className="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1 block">E-Posta</label>
+                        <div className="relative">
+                          <div className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">
+                            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                            </svg>
+                          </div>
+                          <input 
+                            type="email" 
+                            placeholder="ornek@sirket.com"
+                            className="w-full pl-12 pr-4 py-3 rounded-xl border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 transition-all text-sm"
+                          />
+                        </div>
+                      </div>
+
+                      {/* Password */}
+                      <div>
+                        <label className="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1 block">Şifre</label>
+                        <div className="relative">
+                          <div className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">
+                            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                            </svg>
+                          </div>
+                          <input 
+                            type="password" 
+                            placeholder="En az 6 karakter"
+                            className="w-full pl-12 pr-4 py-3 rounded-xl border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 transition-all text-sm"
+                          />
+                        </div>
+                      </div>
+
+                      {/* Phone */}
+                      <div>
+                        <label className="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1 block">Telefon Numarası</label>
+                        <div className="relative">
+                          <div className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 flex items-center gap-2">
+                            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                            </svg>
+                            <span className="text-slate-600 text-sm font-medium">+90</span>
+                            <span className="text-slate-300">|</span>
+                          </div>
+                          <input 
+                            type="tel" 
+                            placeholder="5XX XXX XX XX"
+                            className="w-full pl-24 pr-4 py-3 rounded-xl border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 transition-all text-sm"
+                          />
+                        </div>
+                      </div>
+
+                      {/* Company */}
+                      <div>
+                        <label className="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1 block">Emlak Firması</label>
+                        <div className="relative">
+                          <div className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">
+                            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                            </svg>
+                          </div>
+                          <input 
+                            type="text" 
+                            placeholder="Firma Adı"
+                            className="w-full pl-12 pr-4 py-3 rounded-xl border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 transition-all text-sm"
+                          />
+                        </div>
+                      </div>
+
+                      {/* Submit Button */}
+                      <Button className="w-full bg-gradient-to-r from-violet-600 to-violet-700 hover:from-violet-700 hover:to-violet-800 text-white rounded-xl py-6 text-base font-semibold shadow-lg shadow-violet-500/30 hover:shadow-violet-500/40 transition-all mt-2">
+                        Hadi şu evi satalım
+                        <ArrowRight className="w-5 h-5 ml-2" />
+                      </Button>
+
+                      {/* Terms */}
+                      <p className="text-xs text-slate-400 text-center leading-relaxed">
+                        Devam ederek AgentEmlak Kullanım Koşulları ve Gizlilik Politikasını kabul etmiş olursunuz.
+                      </p>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
       {/* Comparison Section - Agent Emlak vs Real Life */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-slate-50 to-white overflow-hidden">
         <div className="max-w-7xl mx-auto">
