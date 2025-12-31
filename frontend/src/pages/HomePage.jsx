@@ -174,9 +174,14 @@ export default function HomePage() {
   const [videoMuted, setVideoMuted] = useState(true);
   const [selectedVideo, setSelectedVideo] = useState(null);
   const [modalMuted, setModalMuted] = useState(true);
+  const [openFaq, setOpenFaq] = useState(null);
   const videoRef = useRef(null);
   const modalVideoRef = useRef(null);
   const scrollRef = useRef(null);
+
+  const toggleFaq = (index) => {
+    setOpenFaq(openFaq === index ? null : index);
+  };
 
   // Auto-scroll effect for showcase videos
   useEffect(() => {
