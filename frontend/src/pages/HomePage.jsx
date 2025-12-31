@@ -114,6 +114,29 @@ const STEPS = [
   }
 ];
 
+const FAQ_ITEMS = [
+  {
+    question: "Video oluşturmak ne kadar sürer?",
+    answer: "Agent Emlak ile video oluşturma işlemi ortalama 5-10 dakika sürer. Fotoğraflarınızı yükleyip metninizi girdikten sonra yapay zeka asistanımız anında çalışmaya başlar. Geleneksel çekimlerin günler sürdüğü düşünüldüğünde bu büyük bir zaman tasarrufudur."
+  },
+  {
+    question: "Hangi formatlarda fotoğraf yükleyebilirim?",
+    answer: "JPG, PNG ve WEBP formatlarında fotoğraf yükleyebilirsiniz. En iyi sonuç için yüksek çözünürlüklü (en az 1080p), iyi aydınlatılmış ve net fotoğraflar kullanmanızı öneriyoruz. Yapay zekamız fotoğrafları otomatik olarak optimize eder."
+  },
+  {
+    question: "Videoları sosyal medyada paylaşabilir miyim?",
+    answer: "Evet, oluşturduğunuz tüm videolar tamamen size aittir ve istediğiniz platformda paylaşabilirsiniz. Instagram, TikTok, YouTube, Facebook ve web sitenizde kullanabilirsiniz. Profesyonel plan ile watermark'sız videolar alabilirsiniz."
+  },
+  {
+    question: "Yapay zeka karakterleri gerçekçi görünüyor mu?",
+    answer: "Kesinlikle! En son nesil yapay zeka teknolojisi kullanıyoruz. Karakterlerimiz gerçekçi yüz ifadeleri, doğal dudak hareketleri ve profesyonel ses tonuyla videolarınızı sunar. Müşterilerimizin %95'i karakterlerin gerçekçiliğinden memnun."
+  },
+  {
+    question: "Ücret iadesi yapıyor musunuz?",
+    answer: "Evet, 14 gün içinde memnun kalmazsanız tam iade garantisi sunuyoruz. Hiçbir soru sormadan paranızı iade ediyoruz. Amacımız sizin başarınız, bu yüzden risk almadan deneyebilirsiniz."
+  }
+];
+
 const SHOWCASE_VIDEOS = [
   {
     id: 1,
