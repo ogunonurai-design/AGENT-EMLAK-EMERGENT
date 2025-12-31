@@ -5,7 +5,7 @@ import {
   Play, Sparkles, ArrowRight, Check, Home, Video, 
   Users, Zap, Globe, Clock, ChevronRight, Star,
   Building, TrendingUp, Shield, Volume2, VolumeX, X,
-  Upload, Type
+  Upload, Type, ChevronDown, HelpCircle, MessageCircle, Phone
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
